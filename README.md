@@ -1,53 +1,114 @@
 # DutyFree POS
 
-**DutyFree POS** je studentska desktop aplikacija za simulaciju prodaje u zračnoj duty-free trgovini. Izrađena je u **Lazarusu 4.8 / Free Pascalu 3.2.2**, a koristi **SQLite** bazu podataka. Sastoji se od administratorskog i kupčevog dijela.
+**Verzija 2.0 – integrirana testna verzija | 14. 12. 2026.**
 
-## 1. Preuzimanje
+DutyFree POS je studentska desktop aplikacija za simulaciju samoposlužne duty-free trgovine u zračnoj luci. Sustav omogućuje upravljanje trgovinom, izdavanje avionskih karata i DFC bonova te kupnju artikala virtualnim DFC kreditima.
 
-1. Otvorite [GitHub repozitorij](https://github.com/erikd66/DutyFree-POS).
-2. Otvorite ZIP datoteku projekta (`DutyFree_Ujdeninjeno_TEST.zip`) i kliknite **Download raw file**. Možete i odabrati **Code → Download ZIP** za cijeli repozitorij; tada raspakirajte i ZIP projekta koji je unutar njega.
-3. Raspakirajte projekt i **nemojte mijenjati raspored mapa**.
+Aplikacija radi lokalno (offline), bez internetske veze i vanjskog poslužitelja. Projekt je namijenjen učenju i demonstraciji, a ne stvarnoj naplati, fiskalizaciji ili poreznom obračunu.
 
-Struktura projekta:
+## Arhitektura sustava
 
-- `admin/` – administratorska aplikacija (`DutyFreePOS.lpi`, `DutyFreePOS.exe`, `sqlite3.dll`)
-- `kupac/` – kupčeva aplikacija (`DutyFreePOS.lpi`, `DutyFreePOS.exe`, `sqlite3.dll`)
-- `data/dutyfree.db` – zajednička SQLite baza podataka
+Projekt se sastoji od dvaju zasebnih Lazarus programa koji koriste jednu zajedničku SQLite bazu na istom računalu:
 
-## 2. Potrebni programi
+| Modul | Izvršna datoteka | Broj formi |
+| --- | --- | ---: |
+| Administrator | `admin/DutyFreePOS.exe` | 7 |
+| Kupac | `kupac/DutyFreePOS.exe` | 5 |
 
-- **Windows 11 (64-bit)** – okruženje na kojem je projekt razvijan.
-- [Lazarus IDE](https://www.lazarus-ide.org/) **4.8 (64-bit)** s Free Pascalom **3.2.2** – za otvaranje i kompajliranje projekata.
-- [DB Browser for SQLite](https://sqlitebrowser.org/) – neobavezno, za pregled baze.
+Oba programa automatski pronalaze bazu `data/dutyfree.db` prema lokaciji svoje izvršne datoteke. Ručno postavljanje putanje više nije potrebno.
 
-Biblioteka `sqlite3.dll` već je priložena uz oba programa.
+## Funkcionalnosti
 
-## 3. Pokretanje i povezivanje baze
+### Administratorski dio
 
-**Administratorski dio**
+| Jedinica | Funkcionalnost |
+| --- | --- |
+| `uprijava` | Prijava administratora i provjera baze |
+| `uadmin` | Nadzorna ploča, statistika i navigacija |
+| `uartikli` | Dodavanje, uređivanje i deaktiviranje artikala, odabir kategorije |
+| `uzalihe` | Pregled zaliha, naručivanje i zaprimanje robe |
+| `uletoviiputnici` | Upravljanje letovima i putnicima, izdavanje avionskih karata |
+| `udfc` | Pregled novčanika i transakcija te izdavanje DFC bonova |
+| `uracuni` | Pregled računa, stavki računa i poreznih iznosa |
 
-1. U Lazarusu kliknite **Project → Open Project** i otvorite `admin/DutyFreePOS.lpi`.
-2. Na formi za prijavu označite komponentu **`SQLite3Connection1`**. U **Object Inspectoru** pronađite svojstvo **`DatabaseName`**.
-3. Upišite **punu putanju** do svoje raspakirane baze, primjerice `C:\DutyFree_Ujdeninjeno_TEST\data\dutyfree.db` (putanju prilagodite mjestu na svojem računalu).
-4. Spremite promjenu (**Ctrl+S**) i pritisnite **F9**. Nakon uspješnog kompajliranja možete pokretati `admin/DutyFreePOS.exe`.
+### Kupčev dio
 
-**Kupčev dio**
+| Jedinica | Funkcionalnost |
+| --- | --- |
+| `umain` | Prijava 14-znamenkastim barkodom avionske karte |
+| `ukupac` | Pregled proizvoda, kategorije i košarica |
+| `unadoplata` | Nadoplata DFC novčanika jednokratnim bonom |
+| `upotvrdakupnje` | Pregled košarice, brisanje stavki i potvrda kupnje |
+| `uracun` | Prikaz izdanog računa i preostalog salda |
 
-1. U Lazarusu otvorite `kupac/DutyFreePOS.lpi` putem **Project → Open Project**.
-2. Pritisnite **F9**. Kupčev dio automatski koristi `data/dutyfree.db`; nakon kompajliranja može se pokretati i preko `kupac/DutyFreePOS.exe`.
+## Tehnologije
 
-**Važno:** u administratorskom projektu iz ZIP-a spremljena je izvorna putanja baze s autorova računala, zato je potrebno napraviti korake 2–4. Oba programa moraju koristiti **istu datoteku** `data/dutyfree.db`.
+- Object Pascal, Free Pascal 3.2.2 i Lazarus IDE 4.8
+- Lazarus LCL i SQLdb
+- SQLite 3 i 64-bitna biblioteka `sqlite3.dll`
+- Windows 11 x64 (razvojno i testno okruženje)
+- DB Browser for SQLite (opcionalno, za pregled baze)
+- Git i GitHub za praćenje verzija projekta
 
-## 4. Kako koristiti aplikaciju
+## Preuzimanje i pokretanje
 
-**Administrator** – prijavite se testnim računom **`admin` / `admin123`** iz priložene demonstracijske baze. U aplikaciji možete upravljati artiklima, zalihama i narudžbama, letovima, putnicima, avionskim kartama, DFC bonovima i računima. Za probnu kupnju izdajte putniku kartu i zapišite njezin **14-znamenkasti barkod**. Po potrebi izdajte i DFC bon.
+1. Preuzmite arhivu `DutyFree_POS_v2.0.zip` iz repozitorija i raspakirajte je.
+2. Zadržite izvornu strukturu mapa `admin`, `kupac` i `data`.
+3. Pokrenite `admin/DutyFreePOS.exe` za administratorski dio ili `kupac/DutyFreePOS.exe` za kupčev dio.
+4. Provjerite nalazi li se `sqlite3.dll` uz svaki EXE te postoji li `data/dutyfree.db`.
 
-**Kupac** – unesite barkod avionske karte, kliknite **Provjeri kartu**, odaberite proizvode i po potrebi nadoplatite DFC saldo kodom bona. Zatim kliknite **Naplati**, potvrdite kupnju i pregledajte račun.
+Za pokretanje priloženih EXE datoteka nije potrebna instalacija Lazarusa. Za uređivanje izvornog koda otvorite odgovarajući `DutyFreePOS.lpi` u Lazarusu i pokrenite projekt tipkom F9. Izvršne datoteke moraju ostati u pripadajućim mapama.
 
-U administratorskom dijelu osvježite **Račune**, **Zalihe** i **DFC** kako biste vidjeli rezultate kupnje. U ovoj simulaciji letovi unutar EU-a imaju PDV prema stopi artikla, a letovi izvan EU-a 0 %.
+### Demonstracijska prijava
 
-## Napomene
+Administratorski demo račun: `admin` / `admin123` (isključivo za demonstracijsku bazu). Kupac se prijavljuje barkodom aktivne avionske karte. Administrator može kreirati testnog putnika, let i kartu te izdati DFC bon za nadoplatu.
 
-Projekt je namijenjen **učenju i demonstraciji**: DFC je virtualna valuta, a naplata nije stvarna. Priloženi korisnički podaci služe samo za testiranje.
+## Struktura projekta
 
-GitHub **ne sinkronizira SQLite bazu** između različitih računala. Ako baza nije pronađena, provjerite raspored mapa i svojstvo `DatabaseName`; za pogrešku SQLite biblioteke provjerite postoji li odgovarajući 64-bitni `sqlite3.dll` uz `.exe`.
+```text
+DutyFree_POS_v2.0/
+├── admin/
+│   ├── DutyFreePOS.lpi
+│   ├── DutyFreePOS.lpr
+│   ├── DutyFreePOS.exe
+│   ├── sqlite3.dll
+│   └── 7 parova .pas / .lfm datoteka
+├── kupac/
+│   ├── DutyFreePOS.lpi
+│   ├── DutyFreePOS.lpr
+│   ├── DutyFreePOS.exe
+│   ├── sqlite3.dll
+│   └── 5 parova .pas / .lfm datoteka
+└── data/
+    └── dutyfree.db
+```
+
+## Poslovna logika i baza podataka
+
+DFC je virtualni kredit koji nema funkciju stvarnog novca. Izdavanje bona ne povećava saldo; saldo se povećava tek iskorištavanjem bona. Kupnja provjerava saldo i zalihe, evidentira račun i transakciju te ažurira stanje zaliha i novčanika u jednoj SQL transakciji.
+
+U pojednostavljenom poreznom modelu projekta za EU letove obračunava se PDV prema stopi artikla, dok se za letove izvan EU primjenjuje 0 % PDV-a. Novčani iznosi u bazi pohranjuju se u cijelim centima.
+
+Zajednička baza lokalna je datoteka. GitHub ne sinkronizira promjene salda, zaliha ili računa između različitih računala.
+
+## Novosti u verziji 2.0
+
+- Integrirane su poboljšane verzije svih 12 formi.
+- Uređeni su raspored sučelja, skaliranje prozora i prikaz tablica.
+- Uveden je automatski pronalazak zajedničke baze u oba programa.
+- Dodan je padajući izbornik kategorija pri dodavanju artikla.
+- Poboljšan je prilagodljivi raspored kartica proizvoda.
+- Dodano je brisanje odabrane stavke košarice u potvrdi kupnje.
+- Uklonjena su utvrđena nekompatibilna svojstva Lazarus formi.
+
+## Trenutačno stanje i plan razvoja
+
+Osnovni poslovni postupci i povezivanje obaju programa s bazom testirani su u Windows okruženju. Verzija je i dalje testna.
+
+- Poznato ograničenje: pri istodobnom radu administratora i kupca može se pojaviti SQLite pogreška `database is locked`. Dok se problem ne riješi, preporučuje se uzastopno izvršavanje operacija, uz zatvaranje drugih aktivnih pregleda baze. Prije ponavljanja neuspjele kupnje ili nadoplate provjerite je li već evidentirana.
+- Planirano je preimenovanje administratorskih formi i klasa u opisne nazive.
+- Planirano je dodatno ujednačavanje sučelja i prikaza neto iznosa i PDV-a na kupčevu računu.
+
+## Napomena
+
+Projekt je rezultat timskog studentskog rada. Koristite isključivo demonstracijske podatke i lozinke. Prije testiranja koje mijenja podatke napravite sigurnosnu kopiju baze pri zatvorenim aplikacijama. Sustav nije namijenjen produkcijskoj upotrebi.
