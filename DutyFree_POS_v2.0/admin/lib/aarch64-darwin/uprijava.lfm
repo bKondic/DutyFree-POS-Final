@@ -1,0 +1,113 @@
+object Form1: TForm1
+  Left = -812
+  Height = 516
+  Top = 166
+  Width = 809
+  Caption = 'DutyFree POS - Administrator'
+  ClientHeight = 516
+  ClientWidth = 809
+  Color = clWhite
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnCreate = FormCreate
+  OnResize = FormResize
+  object lblNaslov: TLabel
+    Left = 0
+    Height = 16
+    Top = 0
+    Width = 809
+    Align = alTop
+    Caption = 'DUTYFREE POS'
+    OnClick = lblNaslovClick
+  end
+  object lblPrijava: TLabel
+    Left = 294
+    Height = 16
+    Top = 38
+    Width = 145
+    Caption = 'Administratorska prijava'
+  end
+  object lblKorisnik: TLabel
+    Left = 246
+    Height = 16
+    Top = 102
+    Width = 92
+    Caption = 'Korisničko ime:'
+  end
+  object edtKorisnik: TEdit
+    Left = 275
+    Height = 21
+    Top = 128
+    Width = 147
+    TabOrder = 0
+  end
+  object lblLozinka: TLabel
+    Left = 246
+    Height = 16
+    Top = 173
+    Width = 50
+    Caption = 'Lozinka:'
+  end
+  object edtLozinka: TEdit
+    Left = 275
+    Height = 21
+    Top = 198
+    Width = 147
+    EchoMode = emPassword
+    PasswordChar = '*'
+    TabOrder = 1
+  end
+  object btnPrijava: TButton
+    Left = 326
+    Height = 25
+    Top = 256
+    Width = 75
+    Caption = 'Prijavi se'
+    TabOrder = 2
+    OnClick = btnPrijavaClick
+  end
+  object btnProvjeriBazu: TButton
+    Left = 493
+    Height = 25
+    Top = 403
+    Width = 75
+    Caption = 'Provjeri bazu'
+    TabOrder = 3
+    OnClick = btnProvjeriBazuClick
+  end
+  object lblStatusBaze: TLabel
+    Left = 582
+    Height = 16
+    Top = 410
+    Width = 122
+    Caption = 'Baza nije provjerena'
+  end
+  object SQLite3Connection1: TSQLite3Connection
+    Connected = False
+    LoginPrompt = False
+    AfterConnect = SQLite3Connection1AfterConnect
+    DatabaseName = '/Users/branimirkondic/Documents/Diplomski_1_godina/1_semestar/ARIS/Projekt/DutyFree-POS/DutyFree_POS_v2.0/data/dutyfree.db'
+    KeepConnection = False
+    Params.Strings = (
+      'AlwaysUseMemo=0'
+    )
+    Transaction = SQLTransaction1
+    AlwaysUseBigint = False
+    AlwaysUseMemo = False
+    Left = 38
+    Top = 333
+  end
+  object SQLTransaction1: TSQLTransaction
+    Active = False
+    Database = SQLite3Connection1
+    Left = 38
+    Top = 384
+  end
+  object SQLQuery1: TSQLQuery
+    FieldDefs = <>
+    Database = SQLite3Connection1
+    Transaction = SQLTransaction1
+    Left = 38
+    Top = 435
+  end
+end

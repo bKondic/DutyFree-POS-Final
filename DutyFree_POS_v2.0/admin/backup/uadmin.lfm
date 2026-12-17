@@ -1,0 +1,188 @@
+object Form2: TForm2
+  Left = 515
+  Height = 540
+  Top = 16
+  Width = 800
+  Caption = 'DutyFree POS - Administrator'
+  ClientHeight = 0
+  ClientWidth = 0
+  Constraints.MinHeight = 540
+  Constraints.MinWidth = 800
+  DesignTimePPI = 120
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnCreate = FormCreate
+  object lblNaslovAdmin: TLabel
+    Left = 24
+    Height = 44
+    Top = 16
+    Width = 852
+    Alignment = taCenter
+    Anchors = [akTop, akLeft, akRight]
+    AutoSize = False
+    Caption = 'ADMINISTRATORSKA NADZORNA PLOČA'
+    Font.Height = -22
+    Font.Style = [fsBold]
+    Layout = tlCenter
+    ParentFont = False
+  end
+  object lblUkupnoPutnika: TLabel
+    Left = 32
+    Height = 30
+    Top = 156
+    Width = 83
+    Caption = 'Putnici: -'
+    Font.Height = -22
+    ParentFont = False
+  end
+  object lblUkupnoLetova: TLabel
+    Left = 32
+    Height = 30
+    Top = 216
+    Width = 78
+    Caption = 'Letovi: -'
+    Font.Height = -22
+    ParentFont = False
+  end
+  object lblUkupnoArtikala: TLabel
+    Left = 32
+    Height = 30
+    Top = 276
+    Width = 143
+    Caption = 'Aktivni artikli: -'
+    Font.Height = -22
+    ParentFont = False
+  end
+  object lblNiskeZaliheAdmin: TLabel
+    Left = 32
+    Height = 30
+    Top = 336
+    Width = 134
+    Caption = 'Niske zalihe: -'
+    Font.Height = -22
+    ParentFont = False
+  end
+  object btnOsvjezi: TButton
+    Left = 32
+    Height = 40
+    Top = 480
+    Width = 160
+    Anchors = [akLeft, akBottom]
+    Caption = 'Osvježi podatke'
+    TabOrder = 0
+    OnClick = btnOsvjeziClick
+  end
+  object btnOdjava: TButton
+    Left = 616
+    Height = 40
+    Top = 480
+    Width = 150
+    Anchors = [akRight, akBottom]
+    Caption = 'Odjava'
+    TabOrder = 1
+    OnClick = btnOdjavaClick
+  end
+  object btnArtikli: TButton
+    Left = 528
+    Height = 44
+    Top = 152
+    Width = 250
+    Anchors = [akTop, akRight]
+    Caption = 'Upravljanje artiklima'
+    TabOrder = 2
+    OnClick = btnArtikliClick
+  end
+  object btnZalihe: TButton
+    Left = 528
+    Height = 44
+    Top = 208
+    Width = 250
+    Anchors = [akTop, akRight]
+    Caption = 'Upravljanje zalihama'
+    TabOrder = 3
+    OnClick = btnZaliheClick
+  end
+  object btnLetoviPutnici: TButton
+    Left = 528
+    Height = 44
+    Top = 96
+    Width = 250
+    Anchors = [akTop, akRight]
+    Caption = 'Letovi i putnici'
+    TabOrder = 4
+    OnClick = btnLetoviPutniciClick
+  end
+  object btnDFC: TButton
+    Left = 528
+    Height = 44
+    Top = 264
+    Width = 250
+    Anchors = [akTop, akRight]
+    Caption = 'DFC novcanici i bonovi'
+    TabOrder = 5
+    OnClick = btnDFCClick
+  end
+  object btnRacuni: TButton
+    Left = 528
+    Height = 44
+    Top = 320
+    Width = 250
+    Anchors = [akTop, akRight]
+    Caption = 'Racuni i izvjestaji'
+    TabOrder = 6
+    OnClick = btnRacuniClick
+  end
+  object lblAerodromDFT: TLabel
+    Left = 32
+    Height = 30
+    Top = 90
+    Width = 424
+    Caption = 'Podaci Međunarodne zračne luke Zagreb'
+    Font.Height = -22
+    Font.Style = [fsBold]
+    ParentFont = False
+    OnClick = lblAerodromDFTClick
+  end
+  object BevelRazdjelnik: TBevel
+    Left = 500
+    Height = 300
+    Top = 76
+    Width = 2
+    Anchors = [akTop, akRight]
+    Shape = bsLeftLine
+    OnChangeBounds = BevelRazdjelnikChangeBounds
+  end
+  object BevelRazdjelnikDolje: TBevel
+    Left = 32
+    Height = 4
+    Top = 452
+    Width = 734
+    Anchors = [akBottom]
+    Shape = bsBottomLine
+    OnChangeBounds = BevelRazdjelnikChangeBounds
+  end
+  object SQLite3ConnectionAdmin: TSQLite3Connection
+    Connected = False
+    LoginPrompt = False
+    KeepConnection = False
+    Transaction = SQLTransactionAdmin
+    AlwaysUseBigint = False
+    Left = 216
+    Top = 456
+  end
+  object SQLTransactionAdmin: TSQLTransaction
+    Active = False
+    Database = SQLite3ConnectionAdmin
+    Left = 368
+    Top = 456
+  end
+  object SQLQueryAdmin: TSQLQuery
+    FieldDefs = <>
+    Database = SQLite3ConnectionAdmin
+    Transaction = SQLTransactionAdmin
+    Params = <>
+    Macros = <>
+    Left = 520
+    Top = 456
+  end
+end

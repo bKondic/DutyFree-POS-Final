@@ -1,0 +1,157 @@
+object frmPotvrdaKupnje: TfrmPotvrdaKupnje
+  Left = 539
+  Height = 496
+  Top = 578
+  Width = 448
+  Caption = 'DutyFree POS – Potvrda kupnje'
+  ClientHeight = 496
+  ClientWidth = 448
+  Constraints.MinHeight = 432
+  Constraints.MinWidth = 400
+  Font.CharSet = EASTEUROPE_CHARSET
+  Font.Height = -16
+  Font.Pitch = fpVariable
+  Font.Quality = fqDraft
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnCreate = FormCreate
+  OnShow = FormShow
+  object lblNaslovPotvrda: TLabel
+    Left = 13
+    Height = 36
+    Top = 13
+    Width = 422
+    Align = alTop
+    Alignment = taCenter
+    AutoSize = False
+    BorderSpacing.Around = 13
+    Caption = 'POTVRDA KUPNJE'
+    Font.CharSet = EASTEUROPE_CHARSET
+    Font.Height = -26
+    Font.Name = 'Segoe UI Semibold'
+    Font.Pitch = fpVariable
+    Font.Quality = fqDraft
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object pnlDolje: TPanel
+    Left = 0
+    Height = 256
+    Top = 240
+    Width = 448
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 256
+    ClientWidth = 448
+    TabOrder = 1
+    object pnlSredina: TPanel
+      AnchorSideLeft.Control = pnlDolje
+      AnchorSideLeft.Side = asrCenter
+      Left = 40
+      Height = 240
+      Top = 8
+      Width = 368
+      BevelOuter = bvNone
+      ClientHeight = 240
+      ClientWidth = 368
+      TabOrder = 0
+      object btnObrisi: TButton
+        Left = 96
+        Height = 36
+        Top = 0
+        Width = 176
+        Caption = 'OBRIŠI ODABRANO'
+        Font.CharSet = EASTEUROPE_CHARSET
+        Font.Height = -16
+        Font.Name = 'Segoe UI Semibold'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 2
+        OnClick = btnObrisiClick
+      end
+      object lblUkupnoPotvrda: TLabel
+        Left = 0
+        Height = 32
+        Top = 48
+        Width = 368
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'UKUPNO: 0.00 DFC'
+        Font.Height = -22
+        Font.Style = [fsBold]
+        ParentFont = False
+      end
+      object lblPDVPotvrda: TLabel
+        Left = 0
+        Height = 22
+        Top = 83
+        Width = 368
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'PDV: uključen u cijenu'
+        Font.Height = -14
+        ParentFont = False
+      end
+      object lblStatusKupnje: TLabel
+        Left = 0
+        Height = 45
+        Top = 115
+        Width = 368
+        Alignment = taCenter
+        AutoSize = False
+        Caption = 'Status kupnje'
+        Font.Height = -14
+        Font.Style = [fsBold]
+        ParentFont = False
+        WordWrap = True
+      end
+      object btnPotvrdiKupnju: TButton
+        Left = 184
+        Height = 42
+        Top = 176
+        Width = 168
+        Caption = 'POTVRDI KUPNJU'
+        Default = True
+        Font.CharSet = EASTEUROPE_CHARSET
+        Font.Height = -16
+        Font.Name = 'Segoe UI Semibold'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 0
+        OnClick = btnPotvrdiKupnjuClick
+      end
+      object btnOdustani: TButton
+        Left = 16
+        Height = 42
+        Top = 176
+        Width = 152
+        Cancel = True
+        Caption = 'ODUSTANI'
+        Font.CharSet = EASTEUROPE_CHARSET
+        Font.Height = -16
+        Font.Name = 'Segoe UI Semibold'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        Font.Style = [fsBold]
+        ParentFont = False
+        TabOrder = 1
+        OnClick = btnOdustaniClick
+      end
+    end
+  end
+  object lstPregledKupnje: TListBox
+    Left = 13
+    Height = 165
+    Top = 62
+    Width = 422
+    Align = alClient
+    BorderSpacing.Around = 13
+    ItemHeight = 0
+    TabOrder = 0
+    OnClick = lstPregledKupnjeClick
+  end
+end

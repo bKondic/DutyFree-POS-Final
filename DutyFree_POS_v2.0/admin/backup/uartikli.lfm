@@ -1,0 +1,108 @@
+object Form3: TForm3
+  Left = -801
+  Height = 480
+  Top = 168
+  Width = 800
+  Caption = 'DutyFree POS - Artikli'
+  ClientHeight = 480
+  ClientWidth = 800
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnCreate = FormCreate
+  OnResize = FormResize
+  object lblNaslovArtikli: TLabel
+    Left = 320
+    Height = 16
+    Top = 6
+    Width = 123
+    Caption = 'Upravljanje artiklima'
+  end
+  object DBGridArtikli: TDBGrid
+    Left = 19
+    Height = 336
+    Top = 51
+    Width = 752
+    Color = clWindow
+    Columns = <>
+    DataSource = DataSourceArtikli
+    Options = [dgTitles, dgIndicator, dgColumnResize, dgColumnMove, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit, dgDisplayMemoText]
+    ReadOnly = True
+    TabOrder = 0
+  end
+  object btnOsvjeziArtikle: TButton
+    Left = 58
+    Height = 25
+    Top = 422
+    Width = 105
+    Caption = 'Osvjezi podatke'
+    TabOrder = 1
+    OnClick = btnOsvjeziArtikleClick
+  end
+  object btnZatvoriArtikle: TButton
+    Left = 627
+    Height = 25
+    Top = 422
+    Width = 105
+    Caption = 'Zatvori'
+    TabOrder = 2
+    OnClick = btnZatvoriArtikleClick
+  end
+  object btnDodajArtikl: TButton
+    Left = 211
+    Height = 25
+    Top = 422
+    Width = 102
+    Caption = 'Dodaj artikl'
+    TabOrder = 3
+    OnClick = btnDodajArtiklClick
+  end
+  object btnUrediArtikl: TButton
+    Left = 346
+    Height = 25
+    Top = 422
+    Width = 102
+    Caption = 'Uredi artikl'
+    TabOrder = 4
+    OnClick = btnUrediArtiklClick
+  end
+  object btnDeaktivirajArtikl: TButton
+    Left = 480
+    Height = 25
+    Top = 422
+    Width = 102
+    Caption = 'Deaktiviraj artikl'
+    TabOrder = 5
+    OnClick = btnDeaktivirajArtiklClick
+  end
+  object SQLTransactionArtikli: TSQLTransaction
+    Active = False
+    Database = SQLite3ConnectionArtikli
+    Left = 563
+    Top = 6
+  end
+  object SQLQueryArtikli: TSQLQuery
+    FieldDefs = <>
+    Database = SQLite3ConnectionArtikli
+    Transaction = SQLTransactionArtikli
+    Left = 646
+    Top = 6
+  end
+  object SQLite3ConnectionArtikli: TSQLite3Connection
+    Connected = False
+    LoginPrompt = False
+    KeepConnection = False
+    Params.Strings = (
+      'AlwaysUseMemo=0'
+    )
+    Transaction = SQLTransactionArtikli
+    AlwaysUseBigint = False
+    AlwaysUseMemo = False
+    Left = 486
+    Top = 6
+  end
+  object DataSourceArtikli: TDataSource
+    DataSet = SQLQueryArtikli
+    Left = 723
+    Top = 6
+  end
+end

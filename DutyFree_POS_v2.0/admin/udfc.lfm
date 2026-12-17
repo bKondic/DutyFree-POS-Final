@@ -1,0 +1,281 @@
+object Form6: TForm6
+  Left = 269
+  Height = 700
+  Top = 158
+  Width = 1438
+  Caption = 'DutyFree POS - DFC novcanici i bonovi'
+  ClientHeight = 700
+  ClientWidth = 1438
+  Constraints.MinHeight = 700
+  Constraints.MinWidth = 1438
+  DesignTimePPI = 120
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnCreate = FormCreate
+  object PageControlDFC: TPageControl
+    Left = 0
+    Height = 565
+    Top = 65
+    Width = 1438
+    ActivePage = tabBonovi
+    Align = alClient
+    TabIndex = 1
+    TabOrder = 0
+    OnChange = PageControlDFCChange
+    object tabNovcanici: TTabSheet
+      Caption = 'Novčanici'
+      ClientHeight = 532
+      ClientWidth = 1430
+      object DBGridNovcanici: TDBGrid
+        Left = 10
+        Height = 225
+        Top = 10
+        Width = 1410
+        Align = alTop
+        AutoFillColumns = True
+        BorderSpacing.Around = 10
+        Color = clWindow
+        Columns = <        
+          item
+            SizePriority = 3
+            Title.Caption = 'Ime'
+            Width = 464
+            FieldName = 'Ime'
+          end        
+          item
+            SizePriority = 3
+            Title.Caption = 'Prezime'
+            Width = 464
+            FieldName = 'Prezime'
+          end        
+          item
+            Alignment = taRightJustify
+            SizePriority = 2
+            Title.Caption = 'Saldo (DFC)'
+            Width = 463
+            FieldName = 'Saldo_DFC'
+          end>
+        DataSource = DataSourceNovcanici
+        Options = [dgEditing, dgTitles, dgIndicator, dgColumnResize, dgColumnMove, dgColLines, dgRowLines, dgTabs, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit, dgDisplayMemoText]
+        ReadOnly = True
+        Scrollbars = ssAutoBoth
+        TabOrder = 0
+      end
+      object DBGridTransakcije: TDBGrid
+        Left = 10
+        Height = 277
+        Top = 245
+        Width = 1410
+        Align = alClient
+        AutoFillColumns = True
+        BorderSpacing.Around = 10
+        Color = clWindow
+        Columns = <        
+          item
+            Title.Caption = 'Putnik'
+            Width = 184
+            FieldName = 'Putnik'
+          end        
+          item
+            Title.Caption = 'Vrsta'
+            Width = 183
+            FieldName = 'Vrsta'
+          end        
+          item
+            Alignment = taRightJustify
+            Title.Caption = 'Iznos (DFC)'
+            Width = 183
+            FieldName = 'Iznos_DFC'
+          end        
+          item
+            Alignment = taRightJustify
+            Title.Caption = 'Saldo nakon'
+            Width = 183
+            FieldName = 'Saldo_nakon'
+          end        
+          item
+            Title.Caption = 'Datum'
+            Width = 183
+            FieldName = 'Datum'
+          end        
+          item
+            SizePriority = 0
+            Title.Caption = 'Referenca'
+            Width = 475
+            FieldName = 'Referenca'
+          end>
+        DataSource = DataSourceTransakcije
+        Options = [dgEditing, dgTitles, dgIndicator, dgColumnResize, dgColumnMove, dgColLines, dgRowLines, dgTabs, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit, dgDisplayMemoText]
+        ReadOnly = True
+        Scrollbars = ssAutoBoth
+        TabOrder = 1
+      end
+    end
+    object tabBonovi: TTabSheet
+      Caption = 'Bonovi'
+      ClientHeight = 532
+      ClientWidth = 1430
+      object DBGridBonovi: TDBGrid
+        Left = 0
+        Height = 250
+        Top = 0
+        Width = 1430
+        Align = alTop
+        AutoFillColumns = True
+        Color = clWindow
+        Columns = <        
+          item
+            Title.Caption = 'Kod bona'
+            Width = 236
+            FieldName = 'Kod'
+          end        
+          item
+            Alignment = taRightJustify
+            Title.Caption = 'Vrijednost (DFC)'
+            Width = 235
+            FieldName = 'Vrijednost_DFC'
+          end        
+          item
+            Title.Caption = 'Plaćanje'
+            Width = 235
+            FieldName = 'Placanje'
+          end        
+          item
+            Title.Caption = 'Status'
+            Width = 235
+            FieldName = 'Status'
+          end        
+          item
+            Title.Caption = 'Datum izdavanja'
+            Width = 235
+            FieldName = 'Datum_izdavanja'
+          end        
+          item
+            Title.Caption = 'Iskoristio'
+            Width = 235
+            FieldName = 'Iskoristio'
+          end>
+        DataSource = DataSourceBonovi
+        Options = [dgEditing, dgTitles, dgIndicator, dgColumnResize, dgColumnMove, dgColLines, dgRowLines, dgTabs, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit, dgDisplayMemoText]
+        ReadOnly = True
+        Scrollbars = ssAutoBoth
+        TabOrder = 0
+      end
+    end
+  end
+  object pnlFooter: TPanel
+    Left = 0
+    Height = 70
+    Top = 630
+    Width = 1438
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 70
+    ClientWidth = 1438
+    TabOrder = 1
+    object btnOsvjeziDFC: TButton
+      Left = 1064
+      Height = 46
+      Top = 12
+      Width = 175
+      Align = alRight
+      BorderSpacing.Around = 12
+      Caption = 'Osvjezi podatke'
+      TabOrder = 0
+      OnClick = btnOsvjeziDFCClick
+    end
+    object btnZatvoriDFC: TButton
+      Left = 1251
+      Height = 46
+      Top = 12
+      Width = 175
+      Align = alRight
+      BorderSpacing.Around = 12
+      Caption = 'Zatvori'
+      TabOrder = 1
+      OnClick = btnZatvoriDFCClick
+    end
+  end
+  object pnlBonoviAkcije: TPanel
+    Left = 0
+    Height = 65
+    Top = 0
+    Width = 1438
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 65
+    ClientWidth = 1438
+    TabOrder = 2
+    object btnIzdajBon: TButton
+      Left = 10
+      Height = 45
+      Top = 10
+      Width = 175
+      Align = alLeft
+      BorderSpacing.Around = 10
+      Caption = 'Izdaj bon'
+      TabOrder = 0
+      OnClick = btnIzdajBonClick
+    end
+  end
+  object SQLTransactionDFC: TSQLTransaction
+    Active = False
+    Database = SQLite3ConnectionDFC
+    Left = 216
+    Top = 658
+  end
+  object SQLite3ConnectionDFC: TSQLite3Connection
+    Connected = False
+    LoginPrompt = False
+    KeepConnection = False
+    Params.Strings = (
+      'AlwaysUseMemo=0'
+    )
+    Transaction = SQLTransactionDFC
+    AlwaysUseBigint = False
+    Left = 104
+    Top = 658
+  end
+  object SQLQueryNovcanici: TSQLQuery
+    FieldDefs = <>
+    Database = SQLite3ConnectionDFC
+    Transaction = SQLTransactionDFC
+    Params = <>
+    Macros = <>
+    Left = 360
+    Top = 633
+  end
+  object SQLQueryTransakcije: TSQLQuery
+    FieldDefs = <>
+    Database = SQLite3ConnectionDFC
+    Transaction = SQLTransactionDFC
+    Params = <>
+    Macros = <>
+    Left = 429
+    Top = 633
+  end
+  object SQLQueryBonovi: TSQLQuery
+    FieldDefs = <>
+    Database = SQLite3ConnectionDFC
+    Transaction = SQLTransactionDFC
+    Params = <>
+    Macros = <>
+    Left = 501
+    Top = 633
+  end
+  object DataSourceNovcanici: TDataSource
+    DataSet = SQLQueryNovcanici
+    Left = 616
+    Top = 656
+  end
+  object DataSourceTransakcije: TDataSource
+    DataSet = SQLQueryTransakcije
+    Left = 678
+    Top = 656
+  end
+  object DataSourceBonovi: TDataSource
+    DataSet = SQLQueryBonovi
+    Left = 743
+    Top = 656
+  end
+end

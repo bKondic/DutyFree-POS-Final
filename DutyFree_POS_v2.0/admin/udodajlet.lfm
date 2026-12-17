@@ -1,0 +1,160 @@
+object frmDodajLet: TfrmDodajLet
+  Left = -813
+  Height = 330
+  Top = 169
+  Width = 420
+  BorderStyle = bsDialog
+  Caption = 'Dodaj let'
+  ClientHeight = 330
+  ClientWidth = 420
+  Position = poOwnerFormCenter
+  LCLVersion = '4.8.0.0'
+  object Label1: TLabel
+    Left = 16
+    Height = 16
+    Top = 16
+    Width = 50
+    Caption = 'Broj leta'
+  end
+  object edtBrojLeta: TEdit
+    Left = 104
+    Height = 21
+    Top = 16
+    Width = 152
+    CharCase = ecUppercase
+    MaxLength = 10
+    TabOrder = 0
+  end
+  object Label2: TLabel
+    Left = 16
+    Height = 16
+    Top = 44
+    Width = 55
+    Caption = 'Polazište'
+    OnClick = Label2Click
+  end
+  object cbPolaziste: TComboBox
+    Left = 104
+    Height = 20
+    Top = 44
+    Width = 152
+    CharCase = ecUppercase
+    ItemHeight = 18
+    TabOrder = 1
+  end
+  object cbOdrediste: TComboBox
+    Left = 104
+    Height = 20
+    Top = 72
+    Width = 152
+    CharCase = ecUppercase
+    ItemHeight = 18
+    TabOrder = 2
+  end
+  object Label3: TLabel
+    Left = 16
+    Height = 16
+    Top = 72
+    Width = 60
+    Caption = 'Odredište'
+    OnClick = Label2Click
+  end
+  object Label4: TLabel
+    Left = 16
+    Height = 16
+    Top = 100
+    Width = 42
+    Caption = 'Država'
+    OnClick = Label2Click
+  end
+  object cbDrzava: TComboBox
+    Left = 104
+    Height = 19
+    Top = 100
+    Width = 38
+    CharCase = ecUppercase
+    ItemHeight = 18
+    Style = csDropDownList
+    TabOrder = 3
+  end
+  object Label5: TLabel
+    Left = 16
+    Height = 16
+    Top = 128
+    Width = 40
+    Caption = 'Datum'
+    OnClick = Label2Click
+  end
+  object dtpDatum: TDateTimePicker
+    Left = 104
+    Height = 21
+    Top = 128
+    Width = 95
+    CenturyFrom = 1941
+    MaxDate = 2958465
+    MinDate = -53780
+    TabOrder = 4
+    TrailingSeparator = False
+    TextForNullDate = 'NULL'
+    LeadingZeros = True
+    Kind = dtkDate
+    TimeFormat = tf24
+    TimeDisplay = tdHMS
+    DateMode = dmComboBox
+    Date = 46373
+    Time = 0.424536226848431
+    UseDefaultSeparators = True
+    HideDateTimeParts = []
+    MonthNames = 'Long'
+  end
+  object Label6: TLabel
+    Left = 16
+    Height = 16
+    Top = 156
+    Width = 45
+    Caption = 'Vrijeme'
+    OnClick = Label2Click
+  end
+  object dtpVrijeme: TDateTimePicker
+    Left = 104
+    Height = 21
+    Top = 156
+    Width = 57
+    CenturyFrom = 1941
+    MaxDate = 2958465
+    MinDate = -53780
+    TabOrder = 5
+    TrailingSeparator = False
+    TextForNullDate = 'NULL'
+    LeadingZeros = True
+    Kind = dtkTime
+    TimeFormat = tf24
+    TimeDisplay = tdHM
+    DateMode = dmComboBox
+    Date = 46373
+    Time = 0.424536226848431
+    UseDefaultSeparators = True
+    HideDateTimeParts = []
+    MonthNames = 'Long'
+  end
+  object btnOdustani: TButton
+    Left = 72
+    Height = 25
+    Top = 192
+    Width = 75
+    Cancel = True
+    Caption = 'Odustani'
+    ModalResult = 2
+    TabOrder = 6
+  end
+  object btnSpremi: TButton
+    Left = 160
+    Height = 25
+    Top = 192
+    Width = 75
+    Caption = 'Spremi'
+    ModalResult = 1
+    TabOrder = 7
+    OnClick = btnSpremiClick
+  end
+end

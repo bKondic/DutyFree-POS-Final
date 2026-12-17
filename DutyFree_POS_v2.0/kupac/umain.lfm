@@ -1,0 +1,135 @@
+object frmMain: TfrmMain
+  Left = 426
+  Height = 469
+  Top = 239
+  Width = 866
+  Caption = 'Status provjere karte'
+  ClientHeight = 469
+  ClientWidth = 866
+  Constraints.MinHeight = 420
+  Constraints.MinWidth = 660
+  Font.CharSet = ANSI_CHARSET
+  Font.Height = -30
+  Font.Pitch = fpVariable
+  Font.Quality = fqDraft
+  Font.Style = [fsBold]
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnCreate = FormCreate
+  object pnlSredina: TPanel
+    Left = 133
+    Height = 300
+    Top = 85
+    Width = 600
+    AnchorSideLeft.Control = Owner
+    AnchorSideLeft.Side = asrCenter
+    AnchorSideTop.Control = Owner
+    AnchorSideTop.Side = asrCenter
+    BevelOuter = bvNone
+    ClientHeight = 300
+    ClientWidth = 600
+    TabOrder = 0
+    object Label1: TLabel
+      Left = 0
+      Height = 45
+      Top = 0
+      Width = 600
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'DUTY FREE POS – Prodajni sustav'
+      OnClick = Label1Click
+    end
+    object lblProvjeraKarte: TLabel
+      Left = 0
+      Height = 30
+      Top = 70
+      Width = 600
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'PROVJERA AVIONSKE KARTE'
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -22
+      Font.Name = 'Segoe UI Semibold'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object edtBarkod: TEdit
+      Left = 60
+      Height = 44
+      Top = 125
+      Width = 480
+      Alignment = taCenter
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -18
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = []
+      MaxLength = 14
+      ParentFont = False
+      TabOrder = 0
+      TextHint = 'Unesite 14-znamenkasti barkod avionske karte'
+      OnChange = edtBarkodChange
+    end
+    object btnProvjeri: TButton
+      Left = 180
+      Height = 52
+      Top = 200
+      Width = 240
+      Caption = 'PROVJERI KARTU'
+      Default = True
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -20
+      Font.Name = 'Segoe UI Semibold'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnProvjeriClick
+    end
+    object lblStatusKarte: TLabel
+      Left = 0
+      Height = 28
+      Top = 265
+      Width = 600
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'Status provjere karte'
+      Font.CharSet = ANSI_CHARSET
+      Font.Height = -16
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = [fsBold]
+      ParentFont = False
+      Visible = False
+    end
+  end
+  object SQLite3Connection1: TSQLite3Connection
+    Connected = False
+    LoginPrompt = False
+    AfterConnect = SQLite3Connection1AfterConnect
+    KeepConnection = False
+    Params.Strings = (
+      'AlwaysUseMemo=0'
+    )
+    Transaction = SQLTransaction1
+    AlwaysUseBigint = False
+    Left = 412
+    Top = 317
+  end
+  object SQLTransaction1: TSQLTransaction
+    Active = False
+    Database = SQLite3Connection1
+    Left = 518
+    Top = 320
+  end
+  object SQLQuery1: TSQLQuery
+    FieldDefs = <>
+    Database = SQLite3Connection1
+    Transaction = SQLTransaction1
+    Left = 631
+    Top = 338
+  end
+end

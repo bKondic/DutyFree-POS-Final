@@ -1,0 +1,435 @@
+object frmKupac: TfrmKupac
+  Left = 167
+  Height = 620
+  Top = 329
+  Width = 1000
+  Caption = 'KATEGORIJE'
+  ClientHeight = 620
+  ClientWidth = 1000
+  Constraints.MinHeight = 520
+  Constraints.MinWidth = 920
+  Font.CharSet = EASTEUROPE_CHARSET
+  Font.Height = -14
+  Font.Pitch = fpVariable
+  Font.Quality = fqDraft
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  OnShow = FormShow
+  object pnlHeader: TPanel
+    Left = 0
+    Height = 72
+    Top = 0
+    Width = 1000
+    Align = alTop
+    ClientHeight = 72
+    ClientWidth = 1000
+    TabOrder = 0
+    OnClick = pnlHeaderClick
+    object lblNaslov: TLabel
+      Left = 0
+      Height = 30
+      Top = 19
+      Width = 356
+      Caption = #9'DUTY FREE POS – Trgovina'
+      Font.CharSet = EASTEUROPE_CHARSET
+      Font.Height = -26
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = [fsBold]
+      ParentFont = False
+    end
+    object lblPutnik: TLabel
+      AnchorSideRight.Control = lblLet
+      Left = 511
+      Height = 17
+      Top = 13
+      Width = 240
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      BorderSpacing.Right = 24
+      Caption = 'Putnik: -'
+      Font.CharSet = EASTEUROPE_CHARSET
+      Font.Height = -14
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      ParentFont = False
+    end
+    object lblLet: TLabel
+      AnchorSideRight.Control = pnlHeader
+      AnchorSideRight.Side = asrBottom
+      Left = 775
+      Height = 17
+      Top = 13
+      Width = 200
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      BorderSpacing.Right = 24
+      Caption = 'Let: -'
+      Font.CharSet = EASTEUROPE_CHARSET
+      Font.Height = -14
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      ParentFont = False
+    end
+    object lblPDV: TLabel
+      AnchorSideRight.Control = lblSaldo
+      Left = 511
+      Height = 17
+      Top = 45
+      Width = 240
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      BorderSpacing.Right = 24
+      Caption = 'PDV: -'
+    end
+    object lblSaldo: TLabel
+      AnchorSideRight.Control = pnlHeader
+      AnchorSideRight.Side = asrBottom
+      Left = 775
+      Height = 17
+      Top = 45
+      Width = 200
+      Anchors = [akTop, akRight]
+      AutoSize = False
+      BorderSpacing.Right = 24
+      Caption = 'DFC saldo: 0.00'
+    end
+  end
+  object pnlKategorije: TPanel
+    Left = 0
+    Height = 548
+    Top = 72
+    Width = 160
+    Align = alLeft
+    ClientHeight = 548
+    ClientWidth = 160
+    TabOrder = 1
+    object btnSlatkisi: TButton
+      Left = 12
+      Height = 36
+      Top = 40
+      Width = 136
+      Caption = 'SLATKIŠI'
+      TabOrder = 0
+      OnClick = btnSlatkisiClick
+    end
+    object btnPica: TButton
+      Left = 12
+      Height = 36
+      Top = 84
+      Width = 136
+      Caption = 'PIĆA'
+      TabOrder = 1
+      OnClick = btnPicaClick
+    end
+    object btnGrickalice: TButton
+      Left = 12
+      Height = 36
+      Top = 128
+      Width = 136
+      Caption = 'GRICKALICE'
+      TabOrder = 2
+      OnClick = btnGrickaliceClick
+    end
+    object btnParfemi: TButton
+      Left = 12
+      Height = 36
+      Top = 172
+      Width = 136
+      Caption = 'PARFEMI'
+      TabOrder = 3
+      OnClick = btnParfemiClick
+    end
+    object btnKozmetika: TButton
+      Left = 12
+      Height = 36
+      Top = 216
+      Width = 136
+      Caption = 'KOZMETIKA'
+      TabOrder = 4
+      OnClick = btnKozmetikaClick
+    end
+    object btnSuveniri: TButton
+      Left = 12
+      Height = 36
+      Top = 262
+      Width = 136
+      Caption = 'SUVENIRI'
+      TabOrder = 5
+      OnClick = btnSuveniriClick
+    end
+  end
+  object pnlProizvodi: TPanel
+    Left = 160
+    Height = 548
+    Top = 72
+    Width = 520
+    Align = alClient
+    ClientHeight = 548
+    ClientWidth = 520
+    Font.CharSet = EASTEUROPE_CHARSET
+    Font.Height = -22
+    Font.Name = 'Segoe UI Light'
+    Font.Pitch = fpVariable
+    Font.Quality = fqDraft
+    ParentFont = False
+    TabOrder = 2
+    object lblProizvodi: TLabel
+      Left = 1
+      Height = 36
+      Top = 1
+      Width = 518
+      Align = alTop
+      AutoSize = False
+      Caption = 'PROIZVODI'
+      Font.CharSet = EASTEUROPE_CHARSET
+      Font.Height = -20
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = [fsBold]
+      Layout = tlCenter
+      ParentFont = False
+    end
+    object scrProizvodi: TScrollBox
+      Left = 1
+      Height = 510
+      Top = 37
+      Width = 518
+      HorzScrollBar.Page = 365
+      VertScrollBar.Page = 261
+      Align = alClient
+      BorderStyle = bsNone
+      ClientHeight = 510
+      ClientWidth = 518
+      TabOrder = 0
+      OnClick = scrProizvodiClick
+      OnResize = scrProizvodiResize
+      object btnCokolada: TButton
+        Left = 12
+        Height = 56
+        Top = 12
+        Width = 160
+        Caption = 'ČOKOLADA'
+        Font.CharSet = EASTEUROPE_CHARSET
+        Font.Height = -16
+        Font.Name = '@Arial Unicode MS'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        ParentFont = False
+        TabOrder = 0
+        OnClick = btnCokoladaClick
+      end
+      object btnBomboni: TButton
+        Left = 13
+        Height = 56
+        Top = 77
+        Width = 160
+        Caption = 'BOMBONI '
+        Font.CharSet = EASTEUROPE_CHARSET
+        Font.Height = -16
+        Font.Name = '@Arial Unicode MS'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        ParentFont = False
+        TabOrder = 1
+        OnClick = btnBomboniClick
+      end
+      object btnVoda: TButton
+        Left = 13
+        Height = 56
+        Top = 141
+        Width = 160
+        Caption = 'VODA 0,5 L'
+        Font.CharSet = EASTEUROPE_CHARSET
+        Font.Height = -16
+        Font.Name = '@Arial Unicode MS'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        ParentFont = False
+        TabOrder = 2
+        OnClick = btnVodaClick
+      end
+      object btnCips: TButton
+        Left = 13
+        Height = 56
+        Top = 205
+        Width = 160
+        Caption = 'ČIPS 150 g'
+        Font.CharSet = EASTEUROPE_CHARSET
+        Font.Height = -16
+        Font.Name = '@Arial Unicode MS'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        ParentFont = False
+        TabOrder = 3
+        OnClick = btnCipsClick
+      end
+      object btnParfem50: TButton
+        Left = 198
+        Height = 56
+        Top = 147
+        Width = 160
+        Caption = 'PARFEM 50 ml'
+        Font.CharSet = EASTEUROPE_CHARSET
+        Font.Height = -16
+        Font.Name = '@Arial Unicode MS'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        ParentFont = False
+        TabOrder = 4
+        OnClick = btnParfem50Click
+      end
+      object btnKrema: TButton
+        Left = 198
+        Height = 56
+        Top = 77
+        Width = 160
+        Caption = 'KREMA ZA RUKE 100 ml'
+        Font.CharSet = EASTEUROPE_CHARSET
+        Font.Height = -14
+        Font.Name = '@Arial Unicode MS'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        ParentFont = False
+        TabOrder = 5
+        OnClick = btnKremaClick
+      end
+      object btnMagnet: TButton
+        Left = 205
+        Height = 56
+        Top = 12
+        Width = 160
+        Caption = 'MAGNET ZAGREB'
+        Font.CharSet = EASTEUROPE_CHARSET
+        Font.Height = -16
+        Font.Name = '@Arial Unicode MS'
+        Font.Pitch = fpVariable
+        Font.Quality = fqDraft
+        ParentFont = False
+        TabOrder = 6
+        OnClick = btnMagnetClick
+      end
+    end
+  end
+  object pnlKosarica: TPanel
+    Left = 680
+    Height = 548
+    Top = 72
+    Width = 320
+    Align = alRight
+    ClientHeight = 548
+    ClientWidth = 320
+    TabOrder = 3
+    object lstKosarica: TListBox
+      Left = 9
+      Height = 301
+      Top = 34
+      Width = 302
+      Align = alClient
+      BorderSpacing.Around = 8
+      ItemHeight = 0
+      TabOrder = 0
+    end
+    object lblKosarica: TLabel
+      Left = 1
+      Height = 25
+      Top = 1
+      Width = 318
+      Align = alTop
+      Alignment = taCenter
+      AutoSize = False
+      Caption = 'KOŠARICA'
+      Font.CharSet = EASTEUROPE_CHARSET
+      Font.Height = -18
+      Font.Name = 'Segoe UI Semibold'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = [fsBold]
+      Layout = tlCenter
+      ParentFont = False
+    end
+    object lblUkupno: TLabel
+      Left = 9
+      Height = 30
+      Top = 343
+      Width = 302
+      Align = alBottom
+      Alignment = taCenter
+      AutoSize = False
+      BorderSpacing.Left = 8
+      BorderSpacing.Top = 8
+      BorderSpacing.Right = 8
+      Caption = 'UKUPNO: 0,00 €'
+      Font.CharSet = EASTEUROPE_CHARSET
+      Font.Height = -16
+      Font.Name = 'Segoe UI Semibold'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = [fsBold]
+      Layout = tlCenter
+      ParentFont = False
+    end
+    object btnNaplati: TButton
+      Left = 17
+      Height = 44
+      Top = 381
+      Width = 286
+      Align = alBottom
+      BorderSpacing.Left = 16
+      BorderSpacing.Top = 8
+      BorderSpacing.Right = 16
+      Caption = 'NAPLATI'
+      Default = True
+      Font.CharSet = EASTEUROPE_CHARSET
+      Font.Height = -16
+      Font.Name = 'Segoe UI Semibold'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 1
+      OnClick = btnNaplatiClick
+    end
+    object btnNadoplati: TButton
+      Left = 17
+      Height = 44
+      Top = 433
+      Width = 286
+      Align = alBottom
+      BorderSpacing.Left = 16
+      BorderSpacing.Top = 8
+      BorderSpacing.Right = 16
+      Caption = 'NADOPLATI DFC'
+      Font.CharSet = EASTEUROPE_CHARSET
+      Font.Height = -16
+      Font.Name = 'Segoe UI Semibold'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 2
+      OnClick = btnNadoplatiClick
+    end
+    object btnOdjava: TButton
+      Left = 17
+      Height = 40
+      Top = 491
+      Width = 286
+      Align = alBottom
+      BorderSpacing.Left = 16
+      BorderSpacing.Top = 14
+      BorderSpacing.Right = 16
+      BorderSpacing.Bottom = 16
+      Caption = 'ODJAVA'
+      Font.CharSet = EASTEUROPE_CHARSET
+      Font.Height = -16
+      Font.Name = 'Segoe UI Semibold'
+      Font.Pitch = fpVariable
+      Font.Quality = fqDraft
+      Font.Style = [fsBold]
+      ParentFont = False
+      TabOrder = 3
+      OnClick = btnOdjavaClick
+    end
+  end
+end
