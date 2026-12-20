@@ -1,5 +1,5 @@
 object frmMain: TfrmMain
-  Left = -848
+  Left = -866
   Height = 469
   Top = 182
   Width = 866

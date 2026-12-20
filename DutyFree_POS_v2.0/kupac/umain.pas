@@ -215,6 +215,30 @@ begin
       SQLQuery1.FieldByName('saldo_centi').AsLargeInt;
 
     SQLQuery1.Close;
+
+    // Provjera je li let vec odletio (datum i vrijeme polaska su prosli)
+    SQLQuery1.SQL.Text :=
+      'SELECT 1 FROM letovi ' +
+      'WHERE let_id = :let_id ' +
+      'AND datetime(datum_polaska || '' '' || vrijeme_polaska) ' +
+      '< datetime(''now'', ''localtime'')';
+
+    SQLQuery1.ParamByName('let_id').AsInteger := LetID;
+
+    SQLQuery1.Open;
+
+    if not SQLQuery1.IsEmpty then
+    begin
+      SQLQuery1.Close;
+      SQLTransaction1.Commit;
+
+      lblStatusKarte.Caption := 'Let je već odletio!';
+      ShowMessage('Let za ovu avionsku kartu je već odletio, ' +
+        'kupnja više nije moguća.');
+      Exit;
+    end;
+
+    SQLQuery1.Close;
     SQLTransaction1.Commit;
 
   except
