@@ -1,0 +1,12 @@
+
+lib/
+backup/
+*.lps
+*.o
+*.ppu
+*.or
+*.exe
+*.app/
+DutyFree_POS_v2.0/kupac/DutyFreePOS
+DutyFree_POS_v2.0/admin/DutyFreePOS
+.DS_Store
