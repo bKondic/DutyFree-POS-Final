@@ -1,12 +1,12 @@
 object frmDodajLet: TfrmDodajLet
-  Left = -813
-  Height = 330
-  Top = 169
-  Width = 420
+  Left = -734
+  Height = 408
+  Top = 297
+  Width = 589
   BorderStyle = bsDialog
   Caption = 'Dodaj let'
-  ClientHeight = 330
-  ClientWidth = 420
+  ClientHeight = 408
+  ClientWidth = 589
   Position = poOwnerFormCenter
   LCLVersion = '4.8.0.0'
   object Label1: TLabel

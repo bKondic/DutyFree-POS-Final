@@ -1,4 +1,3 @@
-
 unit uMain;
 
 {$mode ObjFPC}{$H+}
@@ -59,11 +58,22 @@ uses
 function TfrmMain.PoveziBazu: Boolean;
 var
   PutanjaBaze: String;
+  Mapa: String;
+  p: Integer;
 begin
   Result := False;
 
+  Mapa := ExtractFilePath(ParamStr(0));
+
+  {$IFDEF DARWIN}
+  // na Macu je program unutar DutyFreePOS.app/Contents/MacOS/ - izadi iz paketa
+  p := Pos('.app/Contents/MacOS', Mapa);
+  if p > 0 then
+    Mapa := ExtractFilePath(Copy(Mapa, 1, p - 1));
+  {$ENDIF}
+
   PutanjaBaze := ExpandFileName(
-      ExtractFilePath(ParamStr(0)) +
+      Mapa +
       '..' + PathDelim +
       'data' + PathDelim +
       'dutyfree.db'
@@ -264,4 +274,3 @@ begin
 end;
 
 end.
-

@@ -7,13 +7,13 @@ interface
 
 uses
   Classes, SysUtils, SQLite3Conn, SQLDB, DB, Forms, Controls, Graphics, Dialogs,
-  StdCtrls, DBGrids;
+  StdCtrls, DBGrids, ExtCtrls;
 
 type
 
-  { TForm7 }
+  { TfrmRacuni }
 
-  TForm7 = class(TForm)
+  TfrmRacuni = class(TForm)
     btnPrikaziStavke: TButton;
     btnOsvjeziRacune: TButton;
     btnZatvoriRacune: TButton;
@@ -28,6 +28,9 @@ type
     lblProdajaEU: TLabel;
     lblProdajaIzvanEU: TLabel;
     lblNaslovStavke: TLabel;
+    pnlFooter: TPanel;
+    pnlStavkeAkcije: TPanel;
+    pnlStatistika: TPanel;
     SQLite3ConnectionRacuni: TSQLite3Connection;
     SQLQueryRacuni: TSQLQuery;
     SQLQueryStavke: TSQLQuery;
@@ -46,7 +49,7 @@ type
   end;
 
 var
-  Form7: TForm7;
+  frmRacuni: TfrmRacuni;
 
 implementation
 
@@ -62,7 +65,7 @@ end;
 
 { UCITAVANJE STAVKI RACUNA }
 
-procedure TForm7.UcitajStavke;
+procedure TfrmRacuni.UcitajStavke;
 var
   RacunID: Integer;
 begin
@@ -106,7 +109,7 @@ end;
 
 { GUMB OSVJEZI PODATKE }
 
-procedure TForm7.btnOsvjeziRacuneClick(Sender: TObject);
+procedure TfrmRacuni.btnOsvjeziRacuneClick(Sender: TObject);
 begin
   try
     UcitajRacune(
@@ -121,7 +124,7 @@ end;
 
 { GUMB PRIKAZI STAVKE }
 
-procedure TForm7.btnPrikaziStavkeClick(Sender: TObject);
+procedure TfrmRacuni.btnPrikaziStavkeClick(Sender: TObject);
 begin
   try
     UcitajStavke;
@@ -136,7 +139,7 @@ end;
 
 { GUMB ZATVORI }
 
-procedure TForm7.btnZatvoriRacuneClick(Sender: TObject);
+procedure TfrmRacuni.btnZatvoriRacuneClick(Sender: TObject);
 begin
   SQLQueryStavke.Close;
   SQLQueryRacuni.Close;
@@ -153,7 +156,7 @@ end;
 
 { AUTOMATSKO SKALIRANJE SUCELJA }
 
-procedure TForm7.FormResize(Sender: TObject);
+procedure TfrmRacuni.FormResize(Sender: TObject);
 var
   Razmak: Integer;
   SirinaSadrzaja: Integer;
@@ -289,7 +292,7 @@ end;
 
 { UCITAVANJE RACUNA I STATISTIKE }
 
-procedure TForm7.UcitajRacune(
+procedure TfrmRacuni.UcitajRacune(
   const PutanjaBaze: string);
 var
   Q: TSQLQuery;

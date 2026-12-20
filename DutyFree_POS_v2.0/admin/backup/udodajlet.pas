@@ -57,18 +57,24 @@ begin
   dtpDatum.MinDate := Date;
   dtpVrijeme.Time := EncodeTime(10, 0, 0, 0);
 
+  { Polaziste je uvijek Zracna luka Franjo Tudman (ZAG) }
+  cbPolaziste.Items.Add('ZAG');
+  cbPolaziste.ItemIndex := 0;
+  cbPolaziste.Enabled := False;
+
   Q := TSQLQuery.Create(nil);
   try
     Q.DataBase := Conn;
     Q.Transaction := Trans;
 
-    // aerodromi koji vec postoje u letovima
-    Q.SQL.Text := 'SELECT polaziste AS kod FROM letovi ' +
-                  'UNION SELECT odrediste FROM letovi ORDER BY kod';
+    // odredista koja vec postoje u letovima (bez ZAG)
+    Q.SQL.Text := 'SELECT kod FROM (' +
+                  'SELECT polaziste AS kod FROM letovi ' +
+                  'UNION SELECT odrediste FROM letovi) ' +
+                  'WHERE kod <> ''ZAG'' ORDER BY kod';
     Q.Open;
     while not Q.EOF do
     begin
-      cbPolaziste.Items.Add(Q.FieldByName('kod').AsString);
       cbOdrediste.Items.Add(Q.FieldByName('kod').AsString);
       Q.Next;
     end;
@@ -87,8 +93,6 @@ begin
   finally
     Q.Free;
   end;
-
-  cbPolaziste.Text := 'ZAG';
 end;
 
 function TfrmDodajLet.SifraDrzave: string;
@@ -104,11 +108,15 @@ end;
 procedure TfrmDodajLet.btnSpremiClick(Sender: TObject);
 begin
   if (Trim(edtBrojLeta.Text) = '') or
-     (Length(Trim(cbPolaziste.Text)) <> 3) or
      (Length(Trim(cbOdrediste.Text)) <> 3) or
      (cbDrzava.ItemIndex < 0) then
   begin
-    ShowMessage('Popunite sva polja. Polaziste i odrediste imaju 3 slova.');
+    ShowMessage('Popunite sva polja. Odrediste ima 3 slova.');
+    ModalResult := mrNone;
+  end
+  else if UpperCase(Trim(cbOdrediste.Text)) = 'ZAG' then
+  begin
+    ShowMessage('Odrediste ne moze biti ZAG jer je polaziste ZAG.');
     ModalResult := mrNone;
   end
   else if Trunc(dtpDatum.Date) + Frac(dtpVrijeme.Time) < Now then

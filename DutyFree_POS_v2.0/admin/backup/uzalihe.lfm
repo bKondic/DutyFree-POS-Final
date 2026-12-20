@@ -1,0 +1,197 @@
+object Form4: TForm4
+  Left = -971
+  Height = 520
+  Top = 169
+  Width = 971
+  Caption = 'DutyFree POS - Zalihe'
+  ClientHeight = 520
+  ClientWidth = 971
+  Constraints.MinHeight = 400
+  Constraints.MinWidth = 640
+  Position = poScreenCenter
+  LCLVersion = '4.8.0.0'
+  object lblNaslovZalihe: TLabel
+    Left = 0
+    Height = 26
+    Top = 69
+    Width = 971
+    Align = alTop
+    Alignment = taCenter
+    BorderSpacing.Top = 12
+    Caption = 'STANJE ZALIHA'
+    Font.Height = -22
+    Font.Style = [fsBold]
+    ParentFont = False
+  end
+  object DBGridZalihe: TDBGrid
+    Left = 10
+    Height = 349
+    Top = 105
+    Width = 951
+    Align = alClient
+    AlternateColor = clBtnFace
+    AutoFillColumns = True
+    BorderSpacing.Around = 10
+    Color = clWindow
+    Columns = <    
+      item
+        MinSize = 72
+        MaxSize = 120
+        Title.Alignment = taCenter
+        Title.Caption = 'Šifra'
+        Width = 120
+        FieldName = 'Sifra'
+      end    
+      item
+        MinSize = 176
+        MaxSize = 352
+        SizePriority = 2
+        Title.Alignment = taCenter
+        Title.Caption = 'Naziv artikla'
+        Width = 352
+        FieldName = 'Artikl'
+      end    
+      item
+        Alignment = taCenter
+        MinSize = 80
+        MaxSize = 100
+        Title.Alignment = taCenter
+        Title.Caption = 'Količina'
+        Width = 100
+        FieldName = 'Kolicina'
+      end    
+      item
+        Alignment = taCenter
+        MinSize = 88
+        MaxSize = 124
+        Title.Alignment = taCenter
+        Title.Caption = 'Min. količina'
+        Width = 124
+        FieldName = 'Minimum'
+      end    
+      item
+        Alignment = taCenter
+        MinSize = 120
+        MaxSize = 184
+        Title.Alignment = taCenter
+        Title.Caption = 'Status'
+        Width = 184
+        FieldName = 'Status'
+      end>
+    DataSource = DataSourceZalihe
+    DefaultRowHeight = 22
+    Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit, dgCellHints, dgCellEllipsis, dgDisplayMemoText]
+    OptionsExtra = [dgeCheckboxColumn]
+    ReadOnly = True
+    ShowHint = True
+    TabOrder = 0
+    TitleFont.CharSet = ANSI_CHARSET
+    TitleFont.Style = [fsBold]
+  end
+  object Panel1: TPanel
+    Left = 0
+    Height = 1
+    Top = 0
+    Width = 971
+    Align = alTop
+    Caption = 'Panel1'
+    TabOrder = 1
+  end
+  object pnlAkcije: TPanel
+    Left = 0
+    Height = 56
+    Top = 1
+    Width = 971
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 56
+    ClientWidth = 971
+    TabOrder = 2
+    object btnNaruciRobu: TButton
+      Left = 10
+      Height = 36
+      Top = 10
+      Width = 150
+      Align = alLeft
+      BorderSpacing.Around = 10
+      Caption = 'Naruči robu'
+      TabOrder = 0
+      OnClick = btnNaruciRobuClick
+    end
+    object btnZaprimiNarudzbu: TButton
+      Left = 170
+      Height = 36
+      Top = 10
+      Width = 150
+      Align = alLeft
+      BorderSpacing.Around = 10
+      Caption = 'Zaprimi narudžbu'
+      TabOrder = 1
+      OnClick = btnZaprimiNarudzbuClick
+    end
+  end
+  object pnlFooter: TPanel
+    Left = 0
+    Height = 56
+    Top = 464
+    Width = 971
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 56
+    ClientWidth = 971
+    TabOrder = 3
+    object btnZatvoriZalihe: TButton
+      Left = 811
+      Height = 36
+      Top = 10
+      Width = 150
+      Align = alRight
+      BorderSpacing.Around = 10
+      Caption = 'Zatvori'
+      TabOrder = 0
+      OnClick = btnZatvoriZaliheClick
+    end
+    object btnOsvjeziZalihe: TButton
+      Left = 10
+      Height = 36
+      Top = 10
+      Width = 150
+      Align = alLeft
+      BorderSpacing.Around = 10
+      Caption = 'Osvježi podatke'
+      TabOrder = 1
+      OnClick = btnOsvjeziZaliheClick
+    end
+  end
+  object SQLQueryZalihe: TSQLQuery
+    FieldDefs = <>
+    Database = SQLite3ConnectionZalihe
+    Transaction = SQLTransactionZalihe
+    Left = 344
+    Top = 464
+  end
+  object SQLTransactionZalihe: TSQLTransaction
+    Active = False
+    Database = SQLite3ConnectionZalihe
+    Left = 208
+    Top = 464
+  end
+  object SQLite3ConnectionZalihe: TSQLite3Connection
+    Connected = False
+    LoginPrompt = False
+    KeepConnection = False
+    Params.Strings = (
+      'AlwaysUseMemo=0'
+    )
+    Transaction = SQLTransactionZalihe
+    AlwaysUseBigint = False
+    AlwaysUseMemo = False
+    Left = 56
+    Top = 472
+  end
+  object DataSourceZalihe: TDataSource
+    DataSet = SQLQueryZalihe
+    Left = 480
+    Top = 472
+  end
+end

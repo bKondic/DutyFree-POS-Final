@@ -1,3 +1,4 @@
+
 unit uLetoviiPutnici;
 
 {$mode ObjFPC}{$H+}
@@ -47,9 +48,10 @@ var
 
 implementation
 
+uses uDodajLet;
+
 {$R *.lfm}
 
-              uses uDodajLet;
 procedure TForm5.UcitajLetovePutnike(
   const PutanjaBaze: string);
 begin
@@ -321,7 +323,7 @@ begin
   Close;
 end;
 
-rocedure TForm5.btnDodajLetClick(Sender: TObject);
+procedure TForm5.btnDodajLetClick(Sender: TObject);
 var
   P: array[0..5] of string;
   Q: TSQLQuery;
@@ -334,16 +336,15 @@ begin
 
   frmDodajLet.Pripremi(SQLite3ConnectionLP, SQLTransactionLP);
 
-  if not InputQuery(
-    'Dodaj let',
-    ['Broj leta',
-     'Polaziste (3 slova)',
-     'Odrediste (3 slova)',
-     'Sifra drzave (2 slova)',
-     'Datum (YYYY-MM-DD)',
-     'Vrijeme (HH:MM)'],
-    P
-  ) then Exit;
+  if frmDodajLet.ShowModal <> mrOK then Exit;
+
+  P[0] := Trim(frmDodajLet.edtBrojLeta.Text);
+  P[1] := Trim(frmDodajLet.cbPolaziste.Text);
+  P[2] := frmDodajLet.KodOdredista;
+  P[3] := frmDodajLet.SifraDrzave;
+  P[4] := FormatDateTime('yyyy-mm-dd', frmDodajLet.dtpDatum.Date);
+  P[5] := FormatDateTime('hh":"nn', frmDodajLet.dtpVrijeme.Time);
+  { KRAJ NOVOG DIJELA - dalje je sve isto kao prije }
 
   if (Trim(P[0]) = '') or
      (Length(Trim(P[1])) <> 3) or
@@ -446,7 +447,7 @@ begin
     finally
       Q.Free;
     end;
-                cbPolaziste.Text := 'ZAG';
+
     SQLTransactionLP.Commit;
 
     ShowMessage('Let je uspjesno dodan!');

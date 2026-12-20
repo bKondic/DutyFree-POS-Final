@@ -10,24 +10,25 @@ uses
 
 type
 
-  { TForm2 }
+  { TfrmAdmin }
 
-  TForm2 = class(TForm)
-    BevelRazdjelnik: TBevel;
-    BevelRazdjelnikDolje: TBevel;
-    btnOsvjezi: TButton;
-    btnOdjava: TButton;
+  TfrmAdmin = class(TForm)
     btnArtikli: TButton;
-    btnZalihe: TButton;
-    btnLetoviPutnici: TButton;
     btnDFC: TButton;
+    btnLetoviPutnici: TButton;
+    btnOdjava: TButton;
+    btnOsvjezi: TButton;
     btnRacuni: TButton;
+    btnZalihe: TButton;
     lblNaslovAdmin: TLabel;
     lblUkupnoPutnika: TLabel;
     lblUkupnoLetova: TLabel;
     lblUkupnoArtikala: TLabel;
     lblNiskeZaliheAdmin: TLabel;
     lblAerodromDFT: TLabel;
+    pnlStatistika: TPanel;
+    pnlIzbornik: TPanel;
+    pnlFooter: TPanel;
     SQLite3ConnectionAdmin: TSQLite3Connection;
     SQLQueryAdmin: TSQLQuery;
     SQLTransactionAdmin: TSQLTransaction;
@@ -48,7 +49,7 @@ type
   end;
 
 var
-  Form2: TForm2;
+  frmAdmin: TfrmAdmin;
 
 implementation
 
@@ -58,7 +59,7 @@ uses
 {$R *.lfm}
 
 
-procedure TForm2.UcitajPregled(const PutanjaBaze: string);
+procedure TfrmAdmin.UcitajPregled(const PutanjaBaze: string);
 begin
   SQLite3ConnectionAdmin.DatabaseName := PutanjaBaze;
 
@@ -110,19 +111,19 @@ begin
 end;
 
 
-{ TForm2 }
+{ TfrmAdmin }
 
-procedure TForm2.FormCreate(Sender: TObject);
+procedure TfrmAdmin.FormCreate(Sender: TObject);
 begin
 
 end;
 
-procedure TForm2.lblAerodromDFTClick(Sender: TObject);
+procedure TfrmAdmin.lblAerodromDFTClick(Sender: TObject);
 begin
 
 end;
 
-procedure TForm2.btnOsvjeziClick(Sender: TObject);
+procedure TfrmAdmin.btnOsvjeziClick(Sender: TObject);
 begin
   try
     UcitajPregled(SQLite3ConnectionAdmin.DatabaseName);
@@ -132,11 +133,11 @@ begin
   end;
 end;
 
-procedure TForm2.btnRacuniClick(Sender: TObject);
+procedure TfrmAdmin.btnRacuniClick(Sender: TObject);
 var
-  ProzorRacuni: TForm7;
+  ProzorRacuni: TfrmRacuni;
 begin
-  ProzorRacuni := TForm7.Create(Self);
+  ProzorRacuni := TfrmRacuni.Create(Self);
 
   try
     try
@@ -156,12 +157,12 @@ begin
   end;
 end;
 
-procedure TForm2.btnZaliheClick(Sender: TObject);
+procedure TfrmAdmin.btnZaliheClick(Sender: TObject);
 var
-  ProzorZalihe: TForm4;
+  ProzorZalihe: TfrmZalihe;
 begin
   try
-    ProzorZalihe := TForm4.Create(Self);
+    ProzorZalihe := TfrmZalihe.Create(Self);
 
     try
       ProzorZalihe.UcitajZalihe(
@@ -180,16 +181,16 @@ begin
   end;
 end;
 
-procedure TForm2.btnOdjavaClick(Sender: TObject);
+procedure TfrmAdmin.btnOdjavaClick(Sender: TObject);
 begin
   Close;
 end;
 
-procedure TForm2.btnArtikliClick(Sender: TObject);
+procedure TfrmAdmin.btnArtikliClick(Sender: TObject);
 var
-  ProzorArtikli: TForm3;
+  ProzorArtikli: TfrmArtikli;
   begin
-    ProzorArtikli := TForm3.Create(Self);
+    ProzorArtikli := TfrmArtikli.Create(Self);
 
     try
       try
@@ -212,12 +213,12 @@ var
     end;
 end;
 
-procedure TForm2.BevelRazdjelnikChangeBounds(Sender: TObject);
+procedure TfrmAdmin.BevelRazdjelnikChangeBounds(Sender: TObject);
 begin
 
 end;
 
-procedure TForm2.btnDFCClick(Sender: TObject);
+procedure TfrmAdmin.btnDFCClick(Sender: TObject);
 var
   ProzorDFC: TForm6;
 begin
@@ -235,7 +236,7 @@ begin
   end;
 end;
 
-procedure TForm2.btnLetoviPutniciClick(Sender: TObject);
+procedure TfrmAdmin.btnLetoviPutniciClick(Sender: TObject);
 var
   ProzorLP: TForm5;
 begin

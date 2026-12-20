@@ -6,20 +6,23 @@ interface
 
 uses
   Classes, SysUtils, SQLDB, DB, SQLite3Conn, Forms, Controls, Graphics, Dialogs,
-  StdCtrls, DBGrids;
+  StdCtrls, DBGrids, ExtCtrls;
 
 type
 
-  { TForm4 }
+  { TfrmZalihe }
 
-  TForm4 = class(TForm)
-    btnOsvjeziZalihe: TButton;
-    btnZatvoriZalihe: TButton;
+  TfrmZalihe = class(TForm)
     btnNaruciRobu: TButton;
+    btnOsvjeziZalihe: TButton;
     btnZaprimiNarudzbu: TButton;
+    btnZatvoriZalihe: TButton;
     DataSourceZalihe: TDataSource;
     DBGridZalihe: TDBGrid;
     lblNaslovZalihe: TLabel;
+    Panel1: TPanel;
+    pnlFooter: TPanel;
+    pnlAkcije: TPanel;
     SQLite3ConnectionZalihe: TSQLite3Connection;
     SQLQueryZalihe: TSQLQuery;
     SQLTransactionZalihe: TSQLTransaction;
@@ -35,13 +38,13 @@ type
   end;
 
 var
-  Form4: TForm4;
+  frmZalihe: TfrmZalihe;
 
 implementation
 
 {$R *.lfm}
 
-procedure TForm4.btnOsvjeziZaliheClick(Sender: TObject);
+procedure TfrmZalihe.btnOsvjeziZaliheClick(Sender: TObject);
 begin
   try
     UcitajZalihe(
@@ -53,7 +56,7 @@ begin
   end;
 end;
 
-procedure TForm4.btnZaprimiNarudzbuClick(Sender: TObject);
+procedure TfrmZalihe.btnZaprimiNarudzbuClick(Sender: TObject);
 var
   Oznaka: string;
   NarudzbaID, BrojStavki: Integer;
@@ -187,7 +190,7 @@ begin
   end;
 end;
 
-procedure TForm4.btnNaruciRobuClick(Sender: TObject);
+procedure TfrmZalihe.btnNaruciRobuClick(Sender: TObject);
 var
   ArtiklID, Kolicina, NarudzbaID: Integer;
   Unos, Sifra, Oznaka: string;
@@ -314,7 +317,7 @@ begin
   end;
 end;
 
-procedure TForm4.btnZatvoriZaliheClick(Sender: TObject);
+procedure TfrmZalihe.btnZatvoriZaliheClick(Sender: TObject);
 begin
   SQLQueryZalihe.Close;
 
@@ -327,7 +330,7 @@ begin
   Close;
 end;
 
-procedure TForm4.UcitajZalihe(const PutanjaBaze: string);
+procedure TfrmZalihe.UcitajZalihe(const PutanjaBaze: string);
 begin
   if not FileExists(PutanjaBaze) then
     raise Exception.Create('SQLite baza nije pronadjena!');
@@ -368,7 +371,7 @@ end;
 
 { AUTOMATSKO PRILAGODAVANJE SUCELJA }
 
-procedure TForm4.FormResize(Sender: TObject);
+procedure TfrmZalihe.FormResize(Sender: TObject);
 var
   Razmak: Integer;
   SirinaSadrzaja: Integer;

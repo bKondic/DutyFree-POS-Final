@@ -1,7 +1,7 @@
 object frmMain: TfrmMain
-  Left = 426
+  Left = -848
   Height = 469
-  Top = 239
+  Top = 182
   Width = 866
   Caption = 'Status provjere karte'
   ClientHeight = 469
@@ -17,14 +17,14 @@ object frmMain: TfrmMain
   LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   object pnlSredina: TPanel
-    Left = 133
-    Height = 300
-    Top = 85
-    Width = 600
     AnchorSideLeft.Control = Owner
     AnchorSideLeft.Side = asrCenter
     AnchorSideTop.Control = Owner
     AnchorSideTop.Side = asrCenter
+    Left = 133
+    Height = 300
+    Top = 84
+    Width = 600
     BevelOuter = bvNone
     ClientHeight = 300
     ClientWidth = 600
@@ -57,7 +57,7 @@ object frmMain: TfrmMain
     end
     object edtBarkod: TEdit
       Left = 60
-      Height = 44
+      Height = 26
       Top = 125
       Width = 480
       Alignment = taCenter
@@ -65,7 +65,6 @@ object frmMain: TfrmMain
       Font.Height = -18
       Font.Pitch = fpVariable
       Font.Quality = fqDraft
-      Font.Style = []
       MaxLength = 14
       ParentFont = False
       TabOrder = 0
@@ -110,20 +109,22 @@ object frmMain: TfrmMain
     Connected = False
     LoginPrompt = False
     AfterConnect = SQLite3Connection1AfterConnect
+    DatabaseName = '/Users/branimirkondic/Documents/Diplomski_1_godina/1_semestar/ARIS/Projekt/DutyFree-POS/DutyFree_POS_v2.0/data/dutyfree.db'
     KeepConnection = False
     Params.Strings = (
       'AlwaysUseMemo=0'
     )
     Transaction = SQLTransaction1
     AlwaysUseBigint = False
-    Left = 412
-    Top = 317
+    AlwaysUseMemo = False
+    Left = 280
+    Top = 352
   end
   object SQLTransaction1: TSQLTransaction
     Active = False
     Database = SQLite3Connection1
-    Left = 518
-    Top = 320
+    Left = 512
+    Top = 384
   end
   object SQLQuery1: TSQLQuery
     FieldDefs = <>

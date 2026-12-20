@@ -30,10 +30,11 @@ type
     procedure btnSpremiClick(Sender: TObject);
     procedure Label2Click(Sender: TObject);
   private
-
+    procedure cbOdredisteChange(Sender: TObject);
   public
     procedure Pripremi(Conn: TSQLConnection; Trans: TSQLTransaction);
     function SifraDrzave: string;
+    function KodOdredista: string;
   end;
 
 var
@@ -48,6 +49,7 @@ implementation
 procedure TfrmDodajLet.Pripremi(Conn: TSQLConnection; Trans: TSQLTransaction);
 var
   Q: TSQLQuery;
+  Sifra, Naziv: string;
 begin
   edtBrojLeta.Clear;
   cbPolaziste.Clear;
@@ -62,31 +64,38 @@ begin
   cbPolaziste.ItemIndex := 0;
   cbPolaziste.Enabled := False;
 
+  { Odrediste se samo odabire s popisa, drzava se popunjava sama }
+  cbOdrediste.Style := csDropDownList;
+  cbOdrediste.CharCase := ecNormal;
+  cbOdrediste.OnChange := @cbOdredisteChange;
+
+  cbDrzava.CharCase := ecNormal;
+  cbDrzava.Enabled := False;
+
   Q := TSQLQuery.Create(nil);
   try
     Q.DataBase := Conn;
     Q.Transaction := Trans;
 
-    // odredista koja vec postoje u letovima (bez ZAG)
-    Q.SQL.Text := 'SELECT kod FROM (' +
-                  'SELECT polaziste AS kod FROM letovi ' +
-                  'UNION SELECT odrediste FROM letovi) ' +
-                  'WHERE kod <> ''ZAG'' ORDER BY kod';
+    { Aerodromi iz tablice aerodromi, svaki uz svoju drzavu,
+      prikaz npr. "CDG - Pariz, Francuska (FR)" }
+    Q.SQL.Text :=
+      'SELECT a.kod, a.grad, d.sifra, d.naziv ' +
+      'FROM aerodromi a ' +
+      'JOIN drzave d ON d.sifra = a.drzava_sifra ' +
+      'WHERE a.kod <> ''ZAG'' ' +
+      'ORDER BY d.naziv, a.grad';
     Q.Open;
     while not Q.EOF do
     begin
-      cbOdrediste.Items.Add(Q.FieldByName('kod').AsString);
-      Q.Next;
-    end;
-    Q.Close;
+      Sifra := Q.FieldByName('sifra').AsString;
+      Naziv := Q.FieldByName('naziv').AsString;
 
-    // drzave, prikaz: "Hrvatska (HR)"
-    Q.SQL.Text := 'SELECT sifra, naziv FROM drzave ORDER BY naziv';
-    Q.Open;
-    while not Q.EOF do
-    begin
-      cbDrzava.Items.Add(Q.FieldByName('naziv').AsString + ' (' +
-                         Q.FieldByName('sifra').AsString + ')');
+      cbOdrediste.Items.Add(Q.FieldByName('kod').AsString + ' - ' +
+                            Q.FieldByName('grad').AsString + ', ' +
+                            Naziv + ' (' + Sifra + ')');
+      cbDrzava.Items.Add(Naziv + ' (' + Sifra + ')');
+
       Q.Next;
     end;
     Q.Close;
@@ -95,28 +104,33 @@ begin
   end;
 end;
 
+procedure TfrmDodajLet.cbOdredisteChange(Sender: TObject);
+begin
+  { Oba popisa slozena su istim redom, pa je drzava na istom mjestu }
+  cbDrzava.ItemIndex := cbOdrediste.ItemIndex;
+end;
+
 function TfrmDodajLet.SifraDrzave: string;
 var
   s: string;
   p: Integer;
 begin
-  s := cbDrzava.Text;
+  s := cbOdrediste.Text;                         // "CDG - Pariz, Francuska (FR)"
   p := LastDelimiter('(', s);
-  Result := Copy(s, p + 1, Length(s) - p - 1);
+  Result := Copy(s, p + 1, Length(s) - p - 1);   // -> "FR"
+end;
+
+function TfrmDodajLet.KodOdredista: string;
+begin
+  Result := Copy(cbOdrediste.Text, 1, 3);        // -> "CDG"
 end;
 
 procedure TfrmDodajLet.btnSpremiClick(Sender: TObject);
 begin
   if (Trim(edtBrojLeta.Text) = '') or
-     (Length(Trim(cbOdrediste.Text)) <> 3) or
-     (cbDrzava.ItemIndex < 0) then
+     (cbOdrediste.ItemIndex < 0) then
   begin
-    ShowMessage('Popunite sva polja. Odrediste ima 3 slova.');
-    ModalResult := mrNone;
-  end
-  else if UpperCase(Trim(cbOdrediste.Text)) = 'ZAG' then
-  begin
-    ShowMessage('Odrediste ne moze biti ZAG jer je polaziste ZAG.');
+    ShowMessage('Upisite broj leta i odaberite odrediste.');
     ModalResult := mrNone;
   end
   else if Trunc(dtpDatum.Date) + Frac(dtpVrijeme.Time) < Now then

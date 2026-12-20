@@ -50,7 +50,7 @@
       <Unit>
         <Filename Value="uprijava.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form1"/>
+        <ComponentName Value="frmPrijava"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uPrijava"/>
@@ -58,7 +58,7 @@
       <Unit>
         <Filename Value="uadmin.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form2"/>
+        <ComponentName Value="frmAdmin"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uAdmin"/>
@@ -66,7 +66,7 @@
       <Unit>
         <Filename Value="uartikli.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form3"/>
+        <ComponentName Value="frmArtikli"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uArtikli"/>
@@ -74,7 +74,7 @@
       <Unit>
         <Filename Value="uzalihe.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form4"/>
+        <ComponentName Value="frmZalihe"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uZalihe"/>
@@ -82,7 +82,7 @@
       <Unit>
         <Filename Value="uletoviiputnici.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form5"/>
+        <ComponentName Value="frmLetoviPutnici"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uLetoviiPutnici"/>
@@ -90,7 +90,7 @@
       <Unit>
         <Filename Value="udfc.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form6"/>
+        <ComponentName Value="frmDFC"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uDFC"/>
@@ -98,7 +98,7 @@
       <Unit>
         <Filename Value="uracuni.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form7"/>
+        <ComponentName Value="frmRacuni"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uRacuni"/>

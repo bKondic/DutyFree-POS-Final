@@ -11,9 +11,9 @@ uses
 
 type
 
-  { TForm5 }
+  { TfrmLetoviPutnici }
 
-  TForm5 = class(TForm)
+  TfrmLetoviPutnici = class(TForm)
     btnDodajLet: TButton;
     btnDodajPutnika: TButton;
     btnIzdajKartu: TButton;
@@ -44,7 +44,7 @@ type
   end;
 
 var
-  Form5: TForm5;
+  frmLetoviPutnici: TfrmLetoviPutnici;
 
 implementation
 
@@ -52,7 +52,7 @@ uses uDodajLet;
 
 {$R *.lfm}
 
-procedure TForm5.UcitajLetovePutnike(
+procedure TfrmLetoviPutnici.UcitajLetovePutnike(
   const PutanjaBaze: string);
 begin
   if not FileExists(PutanjaBaze) then
@@ -107,14 +107,14 @@ begin
 end;
 
 
-{ TForm5 }
+{ TfrmLetoviPutnici }
 
-procedure TForm5.FormCreate(Sender: TObject);
+procedure TfrmLetoviPutnici.FormCreate(Sender: TObject);
 begin
 
 end;
 
-procedure TForm5.btnDodajPutnikaClick(Sender: TObject);
+procedure TfrmLetoviPutnici.btnDodajPutnikaClick(Sender: TObject);
 var
   P: array[0..1] of string;
   Q: TSQLQuery;
@@ -177,7 +177,7 @@ begin
   UcitajLetovePutnike(SQLite3ConnectionLP.DatabaseName);
 end;
 
-procedure TForm5.btnIzdajKartuClick(Sender: TObject);
+procedure TfrmLetoviPutnici.btnIzdajKartuClick(Sender: TObject);
 var
   PutnikID, LetID: Integer;
   Putnik, Let, Barkod: string;
@@ -299,7 +299,7 @@ begin
   UcitajLetovePutnike(SQLite3ConnectionLP.DatabaseName);
 end;
 
-procedure TForm5.btnOsvjeziLPClick(Sender: TObject);
+procedure TfrmLetoviPutnici.btnOsvjeziLPClick(Sender: TObject);
 begin
   try
     UcitajLetovePutnike(SQLite3ConnectionLP.DatabaseName);
@@ -309,7 +309,7 @@ begin
   end;
 end;
 
-procedure TForm5.btnZatvoriLPClick(Sender: TObject);
+procedure TfrmLetoviPutnici.btnZatvoriLPClick(Sender: TObject);
 begin
   SQLQueryLetovi.Close;
   SQLQueryPutnici.Close;
@@ -323,7 +323,7 @@ begin
   Close;
 end;
 
-procedure TForm5.btnDodajLetClick(Sender: TObject);
+procedure TfrmLetoviPutnici.btnDodajLetClick(Sender: TObject);
 var
   P: array[0..5] of string;
   Q: TSQLQuery;
@@ -340,7 +340,7 @@ begin
 
   P[0] := Trim(frmDodajLet.edtBrojLeta.Text);
   P[1] := Trim(frmDodajLet.cbPolaziste.Text);
-  P[2] := Trim(frmDodajLet.cbOdrediste.Text);
+  P[2] := frmDodajLet.KodOdredista;
   P[3] := frmDodajLet.SifraDrzave;
   P[4] := FormatDateTime('yyyy-mm-dd', frmDodajLet.dtpDatum.Date);
   P[5] := FormatDateTime('hh":"nn', frmDodajLet.dtpVrijeme.Time);

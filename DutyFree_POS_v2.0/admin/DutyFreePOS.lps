@@ -7,89 +7,93 @@
       <Unit>
         <Filename Value="DutyFreePOS.lpr"/>
         <IsPartOfProject Value="True"/>
-        <UsageCount Value="27"/>
+        <UsageCount Value="33"/>
       </Unit>
       <Unit>
         <Filename Value="uprijava.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form1"/>
+        <ComponentName Value="frmPrijava"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uPrijava"/>
-        <CursorPos X="35" Y="16"/>
-        <UsageCount Value="27"/>
+        <EditorIndex Value="4"/>
+        <TopLine Value="318"/>
+        <CursorPos X="31" Y="351"/>
+        <UsageCount Value="33"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="uadmin.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form2"/>
+        <ComponentName Value="frmAdmin"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uAdmin"/>
-        <EditorIndex Value="3"/>
-        <TopLine Value="217"/>
-        <UsageCount Value="27"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="218"/>
+        <CursorPos X="32" Y="243"/>
+        <UsageCount Value="33"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="uartikli.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form3"/>
+        <ComponentName Value="frmArtikli"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uArtikli"/>
-        <EditorIndex Value="2"/>
-        <TopLine Value="911"/>
-        <CursorPos X="51" Y="917"/>
-        <UsageCount Value="27"/>
+        <CursorPos X="66" Y="129"/>
+        <UsageCount Value="33"/>
         <Loaded Value="True"/>
-        <LoadedDesigner Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="uzalihe.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form4"/>
+        <ComponentName Value="frmZalihe"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uZalihe"/>
         <EditorIndex Value="6"/>
-        <TopLine Value="446"/>
-        <UsageCount Value="27"/>
+        <TopLine Value="447"/>
+        <CursorPos X="48" Y="474"/>
+        <UsageCount Value="33"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="uletoviiputnici.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form5"/>
+        <ComponentName Value="frmLetoviPutnici"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uLetoviiPutnici"/>
-        <EditorIndex Value="5"/>
-        <TopLine Value="430"/>
-        <CursorPos X="17" Y="440"/>
-        <UsageCount Value="27"/>
+        <EditorIndex Value="3"/>
+        <CursorPos Y="440"/>
+        <UsageCount Value="33"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="udfc.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form6"/>
+        <ComponentName Value="frmDFC"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uDFC"/>
-        <UsageCount Value="27"/>
+        <EditorIndex Value="1"/>
+        <UsageCount Value="33"/>
+        <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="uracuni.pas"/>
         <IsPartOfProject Value="True"/>
-        <ComponentName Value="Form7"/>
+        <ComponentName Value="frmRacuni"/>
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uRacuni"/>
-        <EditorIndex Value="4"/>
-        <TopLine Value="349"/>
-        <UsageCount Value="27"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="5"/>
+        <TopLine Value="56"/>
+        <CursorPos X="35" Y="63"/>
+        <UsageCount Value="33"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
@@ -99,127 +103,29 @@
         <HasResources Value="True"/>
         <ResourceBaseClass Value="Form"/>
         <UnitName Value="uDodajLet"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="7"/>
-        <TopLine Value="93"/>
-        <CursorPos X="5" Y="133"/>
-        <UsageCount Value="27"/>
+        <TopLine Value="104"/>
+        <CursorPos X="69" Y="122"/>
+        <UsageCount Value="33"/>
         <Loaded Value="True"/>
       </Unit>
       <Unit>
         <Filename Value="udfc.lfm"/>
         <HasResources Value="True"/>
-        <EditorIndex Value="1"/>
-        <UsageCount Value="10"/>
-        <Loaded Value="True"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="55" Y="10"/>
+        <UsageCount Value="12"/>
         <DefaultSyntaxHighlighter Value="LFM"/>
+      </Unit>
+      <Unit>
+        <Filename Value="/Applications/lazarus/lcl/include/control.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="3987"/>
+        <CursorPos Y="4010"/>
+        <UsageCount Value="10"/>
       </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="45" Column="3" TopLine="5"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="46" Column="3" TopLine="6"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="47" Column="3" TopLine="7"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="49" Column="3" TopLine="9"/>
-      </Position>
-      <Position>
-        <Filename Value="uletoviiputnici.pas"/>
-        <Caret Line="108" Column="59" TopLine="100"/>
-      </Position>
-      <Position>
-        <Filename Value="uletoviiputnici.pas"/>
-        <Caret Line="449" Column="43" TopLine="428"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="35" Column="60" TopLine="15"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="9" Column="25"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="47" Column="32" TopLine="34"/>
-      </Position>
-      <Position>
-        <Filename Value="uletoviiputnici.pas"/>
-        <Caret Line="449" Column="43" TopLine="428"/>
-      </Position>
-      <Position>
-        <Filename Value="uletoviiputnici.pas"/>
-        <Caret Line="438" Column="34" TopLine="428"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="95" Column="26" TopLine="85"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="122" TopLine="82"/>
-      </Position>
-      <Position>
-        <Filename Value="uprijava.pas"/>
-        <Caret Line="47" Column="27" TopLine="42"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="120" Column="6" TopLine="88"/>
-      </Position>
-      <Position>
-        <Filename Value="uprijava.pas"/>
-        <Caret Line="62" TopLine="42"/>
-      </Position>
-      <Position>
-        <Filename Value="uprijava.pas"/>
-        <Caret Line="58" Column="6" TopLine="42"/>
-      </Position>
-      <Position>
-        <Filename Value="uprijava.pas"/>
-        <Caret Line="62" TopLine="42"/>
-      </Position>
-      <Position>
-        <Filename Value="uprijava.pas"/>
-        <Caret Line="305" Column="40" TopLine="301"/>
-      </Position>
-      <Position>
-        <Filename Value="uartikli.pas"/>
-        <Caret Line="13" Column="54"/>
-      </Position>
-      <Position>
-        <Filename Value="uartikli.pas"/>
-        <Caret Line="698" Column="66" TopLine="689"/>
-      </Position>
-      <Position>
-        <Filename Value="uartikli.pas"/>
-        <Caret Line="849" Column="5" TopLine="809"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="95" Column="46" TopLine="89"/>
-      </Position>
-      <Position>
-        <Filename Value="udodajlet.pas"/>
-        <Caret Line="111" Column="11" TopLine="89"/>
-      </Position>
-      <Position>
-        <Filename Value="uartikli.pas"/>
-        <Caret Line="814" Column="25" TopLine="807"/>
-      </Position>
-      <Position>
-        <Filename Value="uartikli.pas"/>
-        <Caret Line="830" Column="29" TopLine="810"/>
-      </Position>
       <Position>
         <Filename Value="uartikli.pas"/>
         <Caret Line="831" Column="29" TopLine="811"/>
@@ -235,6 +141,109 @@
       <Position>
         <Filename Value="udodajlet.pas"/>
         <Caret Line="112" Column="31" TopLine="85"/>
+      </Position>
+      <Position>
+        <Filename Value="uadmin.pas"/>
+      </Position>
+      <Position>
+        <Filename Value="uzalihe.pas"/>
+        <Caret Line="462" Column="48" TopLine="445"/>
+      </Position>
+      <Position>
+        <Filename Value="uzalihe.pas"/>
+        <Caret Line="473" Column="48" TopLine="446"/>
+      </Position>
+      <Position>
+        <Filename Value="uzalihe.pas"/>
+        <Caret Line="472" Column="48" TopLine="445"/>
+      </Position>
+      <Position>
+        <Filename Value="uzalihe.pas"/>
+        <Caret Line="471" Column="48" TopLine="444"/>
+      </Position>
+      <Position>
+        <Filename Value="uzalihe.pas"/>
+        <Caret Line="473" Column="48" TopLine="446"/>
+      </Position>
+      <Position>
+        <Filename Value="uzalihe.pas"/>
+        <Caret Line="474" Column="48" TopLine="447"/>
+      </Position>
+      <Position>
+        <Filename Value="uzalihe.pas"/>
+        <Caret Line="473" Column="48" TopLine="446"/>
+      </Position>
+      <Position>
+        <Filename Value="uzalihe.pas"/>
+        <Caret Line="472" Column="48" TopLine="445"/>
+      </Position>
+      <Position>
+        <Filename Value="uzalihe.pas"/>
+        <Caret Line="471" Column="48" TopLine="444"/>
+      </Position>
+      <Position>
+        <Filename Value="uzalihe.pas"/>
+        <Caret Line="472" Column="48" TopLine="445"/>
+      </Position>
+      <Position>
+        <Filename Value="uartikli.pas"/>
+        <Caret Line="127" Column="66" TopLine="98"/>
+      </Position>
+      <Position>
+        <Filename Value="uartikli.pas"/>
+        <Caret Line="128" Column="66" TopLine="99"/>
+      </Position>
+      <Position>
+        <Filename Value="uprijava.pas"/>
+        <Caret Line="16" Column="35"/>
+      </Position>
+      <Position>
+        <Filename Value="uprijava.pas"/>
+        <Caret Line="16" Column="35"/>
+      </Position>
+      <Position>
+        <Filename Value="uprijava.pas"/>
+        <Caret Line="364" Column="37" TopLine="355"/>
+      </Position>
+      <Position>
+        <Filename Value="uprijava.pas"/>
+        <Caret Line="381" Column="5" TopLine="341"/>
+      </Position>
+      <Position>
+        <Filename Value="uprijava.pas"/>
+        <Caret Line="9" Column="51"/>
+      </Position>
+      <Position>
+        <Filename Value="uprijava.pas"/>
+        <Caret Line="2" Column="47"/>
+      </Position>
+      <Position>
+        <Filename Value="udodajlet.pas"/>
+        <Caret Line="77" Column="28" TopLine="59"/>
+      </Position>
+      <Position>
+        <Filename Value="uletoviiputnici.pas"/>
+        <Caret Line="440" Column="17" TopLine="430"/>
+      </Position>
+      <Position>
+        <Filename Value="uletoviiputnici.pas"/>
+        <Caret Line="343" Column="36" TopLine="325"/>
+      </Position>
+      <Position>
+        <Filename Value="udodajlet.pas"/>
+        <Caret Line="122" Column="69" TopLine="104"/>
+      </Position>
+      <Position>
+        <Filename Value="uadmin.pas"/>
+        <Caret Line="140" Column="29" TopLine="127"/>
+      </Position>
+      <Position>
+        <Filename Value="uadmin.pas"/>
+        <Caret Line="243" Column="32" TopLine="218"/>
+      </Position>
+      <Position>
+        <Filename Value="uprijava.pas"/>
+        <Caret Line="351" Column="30" TopLine="344"/>
       </Position>
     </JumpHistory>
     <RunParams>

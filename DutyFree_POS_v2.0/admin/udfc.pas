@@ -10,9 +10,9 @@ uses
 
 type
 
-  { TForm6 }
+  { TfrmDFC }
 
-  TForm6 = class(TForm)
+  TfrmDFC = class(TForm)
     btnIzdajBon: TButton;
     btnOsvjeziDFC: TButton;
     btnZatvoriDFC: TButton;
@@ -44,13 +44,13 @@ type
   end;
 
 var
-  Form6: TForm6;
+  frmDFC: TfrmDFC;
 
 implementation
 
 {$R *.lfm}
 
-procedure TForm6.btnIzdajBonClick(Sender: TObject);
+procedure TfrmDFC.btnIzdajBonClick(Sender: TObject);
 var
   P: array[0..1] of string;
   Iznos: Integer;
@@ -178,7 +178,7 @@ begin
   end;
 end;
 
-procedure TForm6.btnOsvjeziDFCClick(Sender: TObject);
+procedure TfrmDFC.btnOsvjeziDFCClick(Sender: TObject);
 begin
   try
     UcitajDFC(SQLite3ConnectionDFC.DatabaseName);
@@ -188,7 +188,7 @@ begin
   end;
 end;
 
-procedure TForm6.btnZatvoriDFCClick(Sender: TObject);
+procedure TfrmDFC.btnZatvoriDFCClick(Sender: TObject);
 begin
   SQLQueryNovcanici.Close;
   SQLQueryTransakcije.Close;
@@ -203,17 +203,17 @@ begin
   Close;
 end;
 
-procedure TForm6.FormCreate(Sender: TObject);
+procedure TfrmDFC.FormCreate(Sender: TObject);
 begin
 
 end;
 
-procedure TForm6.PageControlDFCChange(Sender: TObject);
+procedure TfrmDFC.PageControlDFCChange(Sender: TObject);
 begin
 
 end;
 
- procedure TForm6.UcitajDFC(const PutanjaBaze: string);
+ procedure TfrmDFC.UcitajDFC(const PutanjaBaze: string);
 begin
   if not FileExists(PutanjaBaze) then
     raise Exception.Create('SQLite baza nije pronadjena!');

@@ -6,13 +6,13 @@ interface
 
 uses
   Classes, SysUtils, SQLite3Conn, SQLDB, Forms,
-  Controls, Graphics, Dialogs, StdCtrls;
+  Controls, Graphics, Dialogs, StdCtrls, ExtCtrls;
 
 type
 
-  { TForm1 }
+  { TfrmPrijava }
 
-  TForm1 = class(TForm)
+  TfrmPrijava = class(TForm)
     btnPrijava: TButton;
     btnProvjeriBazu: TButton;
     edtLozinka: TEdit;
@@ -22,6 +22,8 @@ type
     lblPrijava: TLabel;
     lblKorisnik: TLabel;
     lblNaslov: TLabel;
+    pnlPrijava: TPanel;
+    pnlFooter: TPanel;
     SQLite3Connection1: TSQLite3Connection;
     SQLQuery1: TSQLQuery;
     SQLTransaction1: TSQLTransaction;
@@ -38,7 +40,7 @@ type
   end;
 
 var
-  Form1: TForm1;
+  frmPrijava: TfrmPrijava;
 
 implementation
 
@@ -47,7 +49,7 @@ uses
 
 {$R *.lfm}
 
-procedure TForm1.PostaviPutanjuBaze;
+procedure TfrmPrijava.PostaviPutanjuBaze;
 var
   PutanjaBaze: String;
   Mapa: String;
@@ -88,7 +90,7 @@ begin
   SQLQuery1.Transaction := SQLTransaction1;
 end;
 
-procedure TForm1.PrilagodiSucelje;
+procedure TfrmPrijava.PrilagodiSucelje;
 var
   SirinaPolja: Integer;
   Sredina: Integer;
@@ -183,7 +185,7 @@ begin
   btnProvjeriBazu.Top := DonjiDio;
 end;
 
-procedure TForm1.FormCreate(Sender: TObject);
+procedure TfrmPrijava.FormCreate(Sender: TObject);
 begin
   { Minimalna velicina prozora }
   Constraints.MinWidth := 700;
@@ -218,37 +220,24 @@ begin
   lblStatusBaze.AutoSize := False;
   lblStatusBaze.WordWrap := True;
 
-  { Pozicije kontrolira FormResize }
-  lblNaslov.Anchors := [akLeft, akTop];
-  lblPrijava.Anchors := [akLeft, akTop];
-  lblKorisnik.Anchors := [akLeft, akTop];
-  lblLozinka.Anchors := [akLeft, akTop];
-
-  edtKorisnik.Anchors := [akLeft, akTop];
-  edtLozinka.Anchors := [akLeft, akTop];
-
-  btnPrijava.Anchors := [akLeft, akTop];
-  btnProvjeriBazu.Anchors := [akLeft, akTop];
-  lblStatusBaze.Anchors := [akLeft, akTop];
-
-  PrilagodiSucelje;
+  { Raspored sada odreduju paneli i Align u Object Inspectoru }
 end;
 
-procedure TForm1.FormResize(Sender: TObject);
+procedure TfrmPrijava.FormResize(Sender: TObject);
 begin
-  PrilagodiSucelje;
+  { Raspored rade paneli i Align - nista ne treba racunati u kodu }
 end;
 
-procedure TForm1.lblNaslovClick(Sender: TObject);
+procedure TfrmPrijava.lblNaslovClick(Sender: TObject);
 begin
 end;
 
-procedure TForm1.SQLite3Connection1AfterConnect(
+procedure TfrmPrijava.SQLite3Connection1AfterConnect(
   Sender: TObject);
 begin
 end;
 
-procedure TForm1.btnProvjeriBazuClick(Sender: TObject);
+procedure TfrmPrijava.btnProvjeriBazuClick(Sender: TObject);
 var
   BrojTablica: Integer;
   NiskeZalihe: Integer;
@@ -306,10 +295,10 @@ begin
     SQLite3Connection1.Close;
 end;
 
-procedure TForm1.btnPrijavaClick(Sender: TObject);
+procedure TfrmPrijava.btnPrijavaClick(Sender: TObject);
 var
   UspjesnaPrijava: Boolean;
-  AdminProzor: TForm2;
+  AdminProzor: TfrmAdmin;
 begin
   if (Trim(edtKorisnik.Text) = '') or
      (edtLozinka.Text = '') then
@@ -359,7 +348,7 @@ begin
     begin
       edtLozinka.Clear;
 
-      AdminProzor := TForm2.Create(Self);
+      AdminProzor := TfrmAdmin.Create(Self);
 
       try
         AdminProzor.UcitajPregled(

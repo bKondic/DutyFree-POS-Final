@@ -6,13 +6,13 @@ interface
 
 uses
   Classes, SysUtils, SQLDB, DB, SQLite3Conn, Forms,
-  Controls, Graphics, Dialogs, StdCtrls, DBGrids;
+  Controls, Graphics, Dialogs, StdCtrls, DBGrids, ExtCtrls;
 
 type
 
-  { TForm3 }
+  { TfrmArtikli }
 
-  TForm3 = class(TForm)
+  TfrmArtikli = class(TForm)
     btnOsvjeziArtikle: TButton;
     btnZatvoriArtikle: TButton;
     btnDodajArtikl: TButton;
@@ -22,6 +22,8 @@ type
     DataSourceArtikli: TDataSource;
     DBGridArtikli: TDBGrid;
     lblNaslovArtikli: TLabel;
+    pnlFooter: TPanel;
+    pnlAkcije: TPanel;
     SQLite3ConnectionArtikli: TSQLite3Connection;
     SQLQueryArtikli: TSQLQuery;
     SQLTransactionArtikli: TSQLTransaction;
@@ -43,13 +45,13 @@ type
   end;
 
 var
-  Form3: TForm3;
+  frmArtikli: TfrmArtikli;
 
 implementation
 
 {$R *.lfm}
 
-procedure TForm3.UcitajArtikle(const PutanjaBaze: string);
+procedure TfrmArtikli.UcitajArtikle(const PutanjaBaze: string);
 begin
   if not FileExists(PutanjaBaze) then
     raise Exception.Create('SQLite baza nije pronadjena!');
@@ -87,7 +89,7 @@ begin
   PrilagodiRaspored;
 end;
 
-procedure TForm3.FormCreate(Sender: TObject);
+procedure TfrmArtikli.FormCreate(Sender: TObject);
 begin
   Constraints.MinWidth := 900;
   Constraints.MinHeight := 450;
@@ -102,12 +104,12 @@ begin
   PrilagodiRaspored;
 end;
 
-procedure TForm3.FormResize(Sender: TObject);
+procedure TfrmArtikli.FormResize(Sender: TObject);
 begin
   PrilagodiRaspored;
 end;
 
-procedure TForm3.PrilagodiRaspored;
+procedure TfrmArtikli.PrilagodiRaspored;
 var
   Gumbi: array[0..5] of TButton;
   i, W, H, S, X, R, U: Integer;
@@ -205,7 +207,7 @@ begin
   end;
 end;
 
-function TForm3.OdaberiKategoriju(
+function TfrmArtikli.OdaberiKategoriju(
   out ID: Integer): Boolean;
 var
   D: TForm;
@@ -310,7 +312,7 @@ begin
   end;
 end;
 
-function TForm3.UrediArtiklProzor(var Naziv, CijenaTekst: string;
+function TfrmArtikli.UrediArtiklProzor(var Naziv, CijenaTekst: string;
   out KategorijaID: Integer; const Trenutna: string): Boolean;
 var
   D: TForm;
@@ -443,7 +445,7 @@ begin
   end;
 end;
 
-procedure TForm3.btnOsvjeziArtikleClick(Sender: TObject);
+procedure TfrmArtikli.btnOsvjeziArtikleClick(Sender: TObject);
 begin
   try
     UcitajArtikle(
@@ -456,7 +458,7 @@ begin
   end;
 end;
 
-procedure TForm3.btnUrediArtiklClick(Sender: TObject);
+procedure TfrmArtikli.btnUrediArtiklClick(Sender: TObject);
 var
   ID, Cijena, KategorijaID: Integer;
   P: array[0..1] of string;
@@ -590,7 +592,7 @@ begin
   end;
 end;
 
-procedure TForm3.btnDodajArtiklClick(Sender: TObject);
+procedure TfrmArtikli.btnDodajArtiklClick(Sender: TObject);
 var
   P: array[0..5] of string;
   Cijena, PDV, Kolicina, Minimum, KategorijaID: Integer;
@@ -746,7 +748,7 @@ begin
   end;
 end;
 
-procedure TForm3.btnDeaktivirajArtiklClick(Sender: TObject);
+procedure TfrmArtikli.btnDeaktivirajArtiklClick(Sender: TObject);
 var
   ID: Integer;
   Naziv: string;
@@ -844,7 +846,7 @@ begin
   end;
 end;
 
-procedure TForm3.btnReaktivirajArtiklClick(Sender: TObject);
+procedure TfrmArtikli.btnReaktivirajArtiklClick(Sender: TObject);
 var
   ID: Integer;
   Naziv: string;
@@ -942,7 +944,7 @@ begin
   end;
 end;
 
-procedure TForm3.btnZatvoriArtikleClick(Sender: TObject);
+procedure TfrmArtikli.btnZatvoriArtikleClick(Sender: TObject);
 begin
   Close;
 end;

@@ -1,4 +1,4 @@
-unit uArtikli;
+                                  unit uArtikli;
 
 {$mode ObjFPC}{$H+}
 
@@ -6,7 +6,7 @@ interface
 
 uses
   Classes, SysUtils, SQLDB, DB, SQLite3Conn, Forms,
-  Controls, Graphics, Dialogs, StdCtrls, DBGrids;
+  Controls, Graphics, Dialogs, StdCtrls, DBGrids, ExtCtrls;
 
 type
 
@@ -18,15 +18,19 @@ type
     btnDodajArtikl: TButton;
     btnUrediArtikl: TButton;
     btnDeaktivirajArtikl: TButton;
+    btnReaktivirajArtikl: TButton;
     DataSourceArtikli: TDataSource;
     DBGridArtikli: TDBGrid;
     lblNaslovArtikli: TLabel;
+    pnlFooter: TPanel;
+    pnlAkcije: TPanel;
     SQLite3ConnectionArtikli: TSQLite3Connection;
     SQLQueryArtikli: TSQLQuery;
     SQLTransactionArtikli: TSQLTransaction;
     procedure btnDeaktivirajArtiklClick(Sender: TObject);
     procedure btnDodajArtiklClick(Sender: TObject);
     procedure btnOsvjeziArtikleClick(Sender: TObject);
+    procedure btnReaktivirajArtiklClick(Sender: TObject);
     procedure btnUrediArtiklClick(Sender: TObject);
     procedure btnZatvoriArtikleClick(Sender: TObject);
     procedure FormCreate(Sender: TObject);
@@ -87,7 +91,7 @@ end;
 
 procedure TForm3.FormCreate(Sender: TObject);
 begin
-  Constraints.MinWidth := 760;
+  Constraints.MinWidth := 900;
   Constraints.MinHeight := 450;
 
   lblNaslovArtikli.Font.Size := 18;
@@ -107,7 +111,7 @@ end;
 
 procedure TForm3.PrilagodiRaspored;
 var
-  Gumbi: array[0..4] of TButton;
+  Gumbi: array[0..5] of TButton;
   i, W, H, S, X, R, U: Integer;
   F: string;
 begin
@@ -141,12 +145,13 @@ begin
   Gumbi[1] := btnDodajArtikl;
   Gumbi[2] := btnUrediArtikl;
   Gumbi[3] := btnDeaktivirajArtikl;
-  Gumbi[4] := btnZatvoriArtikle;
+  Gumbi[4] := btnReaktivirajArtikl;
+  Gumbi[5] := btnZatvoriArtikle;
 
-  S := (W - 80) div 5;
+  S := (W - 90) div 6;
   X := 20;
 
-  for i := 0 to 4 do
+  for i := 0 to 5 do
   begin
     if Assigned(Gumbi[i]) then
     begin
@@ -818,6 +823,104 @@ begin
     SQLTransactionArtikli.Commit;
 
     ShowMessage('Artikl je uspjesno deaktiviran!');
+
+  except
+    on E: Exception do
+    begin
+      if SQLTransactionArtikli.Active then
+        SQLTransactionArtikli.Rollback;
+
+      ShowMessage('Greska: ' + E.Message);
+    end;
+  end;
+
+  { Osvjezavanje tablice }
+  try
+    UcitajArtikle(
+      SQLite3ConnectionArtikli.DatabaseName
+    );
+
+  except
+    on E: Exception do
+      ShowMessage('Greska pri osvjezavanju: ' + E.Message);
+  end;
+end;
+
+procedure TForm3.btnReaktivirajArtiklClick(Sender: TObject);
+var
+  ID: Integer;
+  Naziv: string;
+  Q: TSQLQuery;
+begin
+  { Provjera odabranog artikla }
+  if not SQLQueryArtikli.Active then
+  begin
+    ShowMessage('Podaci nisu ucitani!');
+    Exit;
+  end;
+
+  if SQLQueryArtikli.IsEmpty then
+  begin
+    ShowMessage('Prvo odaberi artikl!');
+    Exit;
+  end;
+
+  if SQLQueryArtikli.FieldByName('Aktivan').AsString = 'DA' then
+  begin
+    ShowMessage('Ovaj artikl je vec aktivan!');
+    Exit;
+  end;
+
+  ID :=
+    SQLQueryArtikli.FieldByName('ID').AsInteger;
+
+  Naziv :=
+    SQLQueryArtikli.FieldByName('Artikl').AsString;
+
+  { Potvrda administratora }
+  if MessageDlg(
+    'Zelis li ponovno aktivirati artikl "' + Naziv + '"?',
+    mtConfirmation,
+    [mbYes, mbNo],
+    0
+  ) <> mrYes then
+    Exit;
+
+  try
+    SQLQueryArtikli.Close;
+
+    if SQLTransactionArtikli.Active then
+      SQLTransactionArtikli.Rollback;
+
+    SQLTransactionArtikli.StartTransaction;
+
+    Q := TSQLQuery.Create(nil);
+
+    try
+      Q.Database := SQLite3ConnectionArtikli;
+      Q.Transaction := SQLTransactionArtikli;
+
+      Q.SQL.Text :=
+        'UPDATE artikli ' +
+        'SET aktivan = 1 ' +
+        'WHERE artikl_id = :id AND aktivan = 0';
+
+      Q.ParamByName('id').AsInteger := ID;
+
+      Q.ExecSQL;
+
+      if Q.RowsAffected <> 1 then
+        raise Exception.Create(
+          'Artikl nije pronadjen ili je vec aktivan.'
+        );
+
+    finally
+      Q.Free;
+    end;
+
+    SQLTransactionArtikli.Commit;
+
+    ShowMessage('Artikl je ponovno aktiviran!');
 
   except
     on E: Exception do

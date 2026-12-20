@@ -1,4 +1,4 @@
-object Form5: TForm5
+object frmLetoviPutnici: TfrmLetoviPutnici
   Left = -1101
   Height = 640
   Top = 167
@@ -230,6 +230,7 @@ object Form5: TForm5
     )
     Transaction = SQLTransactionLP
     AlwaysUseBigint = False
+    AlwaysUseMemo = False
     Left = 24
     Top = 536
   end

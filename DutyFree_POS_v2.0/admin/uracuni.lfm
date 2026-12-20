@@ -1,340 +1,365 @@
-object Form7: TForm7
-  Left = 292
-  Height = 750
-  Top = 1
-  Width = 1110
+object frmRacuni: TfrmRacuni
+  Left = -892
+  Height = 600
+  Top = 169
+  Width = 888
   Caption = 'DutyFree POS - Racuni i izvjestaji'
-  ClientHeight = 0
-  ClientWidth = 0
-  Constraints.MinHeight = 750
-  Constraints.MinWidth = 1110
-  DesignTimePPI = 120
+  ClientHeight = 600
+  ClientWidth = 888
+  Constraints.MinHeight = 600
+  Constraints.MinWidth = 888
   Position = poScreenCenter
   LCLVersion = '4.8.0.0'
-  OnResize = FormResize
   OnShow = FormResize
   object lblNaslovRacuni: TLabel
-    Left = 16
-    Height = 28
-    Top = 120
-    Width = 274
-    Caption = 'Pregled izadnih računa (DFC)'
-    Font.Height = -20
+    Left = 10
+    Height = 18
+    Top = 174
+    Width = 878
+    Align = alTop
+    BorderSpacing.Left = 10
+    BorderSpacing.Top = 8
+    Caption = 'Pregled izadnih računa'
+    Font.Height = -16
     Font.Style = [fsBold]
-    ParentFont = False
-  end
-  object lblBrojRacuna: TLabel
-    Left = 16
-    Height = 28
-    Top = 16
-    Width = 115
-    Caption = 'Broj racuna: -'
-    Font.Height = -20
-    ParentFont = False
-  end
-  object lblUkupnaProdaja: TLabel
-    Left = 400
-    Height = 28
-    Top = 16
-    Width = 158
-    Caption = 'Ukupna prodaja: -'
-    Font.Height = -20
-    ParentFont = False
-  end
-  object lblUkupnoPDV: TLabel
-    Left = 400
-    Height = 28
-    Top = 48
-    Width = 122
-    Caption = 'Ukupni PDV: -'
-    Font.Height = -20
-    ParentFont = False
-  end
-  object lblProdajaEU: TLabel
-    Left = 16
-    Height = 28
-    Top = 48
-    Width = 113
-    Caption = 'Prodaja EU: -'
-    Font.Height = -20
-    ParentFont = False
-  end
-  object lblProdajaIzvanEU: TLabel
-    Left = 16
-    Height = 28
-    Top = 80
-    Width = 163
-    Caption = 'Prodaja izvan EU: -'
-    Font.Height = -20
     ParentFont = False
   end
   object lblNaslovStavke: TLabel
-    Left = 16
-    Height = 28
-    Top = 431
-    Width = 241
+    Left = 10
+    Height = 18
+    Top = 423
+    Width = 868
+    Align = alTop
+    BorderSpacing.Around = 10
     Caption = 'Stavke odabranog računa'
-    Font.Height = -20
+    Font.Height = -16
     Font.Style = [fsBold]
     ParentFont = False
   end
-  object btnPrikaziStavke: TButton
-    Left = 16
-    Height = 36
-    Top = 379
-    Width = 160
-    Caption = 'Prikaži stavke'
-    TabOrder = 0
-    OnClick = btnPrikaziStavkeClick
-  end
-  object btnOsvjeziRacune: TButton
-    Left = 16
-    Height = 40
-    Top = 696
-    Width = 160
-    Caption = 'Osvježi podatke'
-    TabOrder = 1
-    OnClick = btnOsvjeziRacuneClick
-  end
-  object btnZatvoriRacune: TButton
-    Left = 944
-    Height = 40
-    Top = 696
-    Width = 140
-    Caption = 'Zatvori'
-    TabOrder = 2
-    OnClick = btnZatvoriRacuneClick
-  end
   object DBGridRacuni: TDBGrid
-    Left = 16
+    Left = 10
     Height = 211
-    Top = 152
-    Width = 1068
+    Top = 202
+    Width = 868
+    Align = alTop
     AlternateColor = clBtnFace
     AutoFillColumns = True
+    BorderSpacing.Around = 10
     Color = clWindow
     Columns = <    
       item
-        MinSize = 200
-        SizePriority = 1
+        MinSize = 160
         Title.Alignment = taCenter
         Title.Caption = 'Broj računa'
-        Width = 323
+        Width = 290
         FieldName = 'Broj_racuna'
       end    
       item
         Alignment = taCenter
-        MinSize = 175
-        MaxSize = 175
-        SizePriority = 1
-        Title.Alignment = taCenter
-        Title.Caption = 'Datum i vrijeme'
-        Width = 175
-        FieldName = 'Datum'
-      end    
-      item
         MinSize = 140
         MaxSize = 140
         Title.Alignment = taCenter
-        Title.Caption = 'Putnik'
+        Title.Caption = 'Datum i vrijeme'
         Width = 140
+        FieldName = 'Datum'
+      end    
+      item
+        MinSize = 112
+        MaxSize = 112
+        Title.Alignment = taCenter
+        Title.Caption = 'Putnik'
+        Width = 112
         FieldName = 'Putnik'
       end    
       item
         Alignment = taCenter
-        MinSize = 65
-        MaxSize = 65
-        SizePriority = 1
+        MinSize = 52
+        MaxSize = 52
         Title.Alignment = taCenter
         Title.Caption = 'Let'
-        Width = 65
+        Width = 52
         FieldName = 'Let'
       end    
       item
         Alignment = taCenter
-        MinSize = 85
-        MaxSize = 85
-        SizePriority = 1
+        MinSize = 68
+        MaxSize = 68
         Title.Alignment = taCenter
         Title.Caption = 'Režim'
-        Width = 85
+        Width = 68
         FieldName = 'Rezim'
       end    
       item
         Alignment = taRightJustify
-        MinSize = 75
-        MaxSize = 75
-        SizePriority = 1
+        MinSize = 60
+        MaxSize = 60
         Title.Alignment = taCenter
         Title.Caption = 'Neto'
-        Width = 75
+        Width = 60
         FieldName = 'Neto_DFC'
       end    
       item
         Alignment = taRightJustify
-        MinSize = 75
-        MaxSize = 75
-        SizePriority = 1
+        MinSize = 60
+        MaxSize = 60
         Title.Alignment = taCenter
         Title.Caption = 'PDV'
-        Width = 75
+        Width = 60
         FieldName = 'PDV_DFC'
       end    
       item
         Alignment = taRightJustify
-        MinSize = 90
-        MaxSize = 90
-        SizePriority = 1
+        MinSize = 72
+        MaxSize = 72
         Title.Alignment = taCenter
         Title.Caption = 'Ukupno'
-        Width = 90
+        Width = 72
         FieldName = 'Ukupno_DFC'
       end>
     DataSource = DataSourceRacuni
-    DefaultRowHeight = 28
-    Font.Height = -17
-    Font.Name = 'Segoe UI'
+    DefaultRowHeight = 22
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit, dgCellHints, dgCellEllipsis, dgDisplayMemoText]
     OptionsExtra = [dgeCheckboxColumn]
-    ParentFont = False
     ReadOnly = True
     ShowHint = True
-    TabOrder = 3
-    TitleFont.Height = -17
-    TitleFont.Name = 'Segoe UI'
+    TabOrder = 0
     TitleFont.Style = [fsBold]
   end
   object DBGridStavke: TDBGrid
-    Left = 16
-    Height = 211
-    Top = 467
-    Width = 1068
+    Left = 10
+    Height = 83
+    Top = 451
+    Width = 868
+    Align = alClient
     AlternateColor = clBtnFace
     AutoFillColumns = True
+    BorderSpacing.Around = 10
     Color = clWindow
     Columns = <    
       item
-        MinSize = 90
-        MaxSize = 140
-        SizePriority = 1
+        MinSize = 72
+        MaxSize = 112
         Title.Alignment = taCenter
         Title.Caption = 'Šifra'
-        Width = 140
+        Width = 112
         FieldName = 'Sifra'
       end    
       item
-        MinSize = 180
-        MaxSize = 320
+        MinSize = 144
+        MaxSize = 256
         Title.Alignment = taCenter
         Title.Caption = 'Naziv artikla'
-        Width = 243
+        Width = 226
         FieldName = 'Artikl'
       end    
       item
         Alignment = taCenter
-        MinSize = 85
-        MaxSize = 85
-        SizePriority = 1
+        MinSize = 68
+        MaxSize = 68
         Title.Alignment = taCenter
         Title.Caption = 'Količina'
-        Width = 85
+        Width = 68
         FieldName = 'Kolicina'
       end    
       item
         Alignment = taRightJustify
-        MinSize = 110
-        MaxSize = 150
-        SizePriority = 1
+        MinSize = 88
+        MaxSize = 120
         Title.Alignment = taCenter
         Title.Caption = 'Neto/kom'
-        Width = 150
+        Width = 120
         FieldName = 'Neto_po_komadu_DFC'
       end    
       item
         Alignment = taCenter
-        MinSize = 80
-        MaxSize = 80
-        SizePriority = 1
+        MinSize = 64
+        MaxSize = 64
         Title.Alignment = taCenter
         Title.Caption = 'PDV %'
-        Width = 80
+        Width = 64
         FieldName = 'PDV_posto'
       end    
       item
         Alignment = taRightJustify
-        MinSize = 120
-        MaxSize = 170
-        SizePriority = 1
+        MinSize = 96
+        MaxSize = 136
         Title.Alignment = taCenter
         Title.Caption = 'Cijena/kom. DFC'
-        Width = 170
+        Width = 136
         FieldName = 'Cijena_po_komadu_DFC'
       end    
       item
         Alignment = taRightJustify
-        MinSize = 110
-        MaxSize = 160
-        SizePriority = 1
+        MinSize = 88
+        MaxSize = 128
         Title.Alignment = taCenter
         Title.Caption = 'Ukupno DFC'
-        Width = 160
+        Width = 128
         FieldName = 'Ukupno_stavke_DFC'
       end>
     DataSource = DataSourceStavke
-    DefaultRowHeight = 28
-    Font.Height = -17
-    Font.Name = 'Segoe UI'
+    DefaultRowHeight = 22
     Options = [dgTitles, dgIndicator, dgColumnResize, dgColLines, dgRowLines, dgTabs, dgRowSelect, dgAlwaysShowSelection, dgConfirmDelete, dgCancelOnExit, dgCellHints, dgCellEllipsis, dgDisplayMemoText]
     OptionsExtra = [dgeCheckboxColumn]
-    ParentFont = False
     ReadOnly = True
     ShowHint = True
-    TabOrder = 4
-    TitleFont.Height = -17
-    TitleFont.Name = 'Segoe UI'
+    TabOrder = 1
     TitleFont.Style = [fsBold]
+  end
+  object pnlStatistika: TPanel
+    Left = 0
+    Height = 110
+    Top = 0
+    Width = 888
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 110
+    ClientWidth = 888
+    TabOrder = 2
+    object lblBrojRacuna: TLabel
+      Left = 13
+      Height = 18
+      Top = 13
+      Width = 98
+      BorderSpacing.Left = 16
+      Caption = 'Broj racuna: -'
+      Font.Height = -16
+      ParentFont = False
+    end
+    object lblUkupnaProdaja: TLabel
+      Left = 320
+      Height = 18
+      Top = 13
+      Width = 130
+      BorderSpacing.Left = 400
+      Caption = 'Ukupna prodaja: -'
+      Font.Height = -16
+      ParentFont = False
+    end
+    object lblUkupnoPDV: TLabel
+      Left = 320
+      Height = 18
+      Top = 38
+      Width = 101
+      BorderSpacing.Left = 400
+      Caption = 'Ukupni PDV: -'
+      Font.Height = -16
+      ParentFont = False
+    end
+    object lblProdajaEU: TLabel
+      Left = 13
+      Height = 18
+      Top = 38
+      Width = 95
+      BorderSpacing.Left = 16
+      Caption = 'Prodaja EU: -'
+      Font.Height = -16
+      ParentFont = False
+    end
+    object lblProdajaIzvanEU: TLabel
+      Left = 13
+      Height = 18
+      Top = 64
+      Width = 137
+      BorderSpacing.Left = 16
+      Caption = 'Prodaja izvan EU: -'
+      Font.Height = -16
+      ParentFont = False
+    end
+  end
+  object pnlStavkeAkcije: TPanel
+    Left = 0
+    Height = 56
+    Top = 110
+    Width = 888
+    Align = alTop
+    BevelOuter = bvNone
+    ClientHeight = 56
+    ClientWidth = 888
+    TabOrder = 3
+    object btnPrikaziStavke: TButton
+      Left = 10
+      Height = 36
+      Top = 10
+      Width = 150
+      Align = alLeft
+      BorderSpacing.Around = 10
+      Caption = 'Prikaži stavke'
+      TabOrder = 0
+      OnClick = btnPrikaziStavkeClick
+    end
+  end
+  object pnlFooter: TPanel
+    Left = 0
+    Height = 56
+    Top = 544
+    Width = 888
+    Align = alBottom
+    BevelOuter = bvNone
+    ClientHeight = 56
+    ClientWidth = 888
+    TabOrder = 4
+    object btnOsvjeziRacune: TButton
+      Left = 10
+      Height = 36
+      Top = 10
+      Width = 150
+      Align = alLeft
+      BorderSpacing.Around = 10
+      Caption = 'Osvježi podatke'
+      TabOrder = 0
+      OnClick = btnOsvjeziRacuneClick
+    end
+    object btnZatvoriRacune: TButton
+      Left = 728
+      Height = 36
+      Top = 10
+      Width = 150
+      Align = alRight
+      BorderSpacing.Around = 10
+      Caption = 'Zatvori'
+      TabOrder = 1
+      OnClick = btnZatvoriRacuneClick
+    end
   end
   object SQLite3ConnectionRacuni: TSQLite3Connection
     Connected = False
     LoginPrompt = False
     KeepConnection = False
+    Params.Strings = (
+      'AlwaysUseMemo=0'
+    )
     Transaction = SQLTransactionRacuni
     AlwaysUseBigint = False
-    Left = 513
+    AlwaysUseMemo = False
+    Left = 616
     Top = 56
   end
   object SQLTransactionRacuni: TSQLTransaction
     Active = False
     Database = SQLite3ConnectionRacuni
-    Left = 632
-    Top = 56
+    Left = 616
   end
   object SQLQueryRacuni: TSQLQuery
     FieldDefs = <>
     Database = SQLite3ConnectionRacuni
     Transaction = SQLTransactionRacuni
-    Params = <>
-    Macros = <>
-    Left = 809
-    Top = 24
+    Left = 720
   end
   object SQLQueryStavke: TSQLQuery
     FieldDefs = <>
     Database = SQLite3ConnectionRacuni
     Transaction = SQLTransactionRacuni
-    Params = <>
-    Macros = <>
-    Left = 808
-    Top = 88
+    Left = 712
+    Top = 64
   end
   object DataSourceRacuni: TDataSource
     DataSet = SQLQueryRacuni
-    Left = 920
-    Top = 24
+    Left = 816
   end
   object DataSourceStavke: TDataSource
     DataSet = SQLQueryStavke
-    Left = 920
-    Top = 88
+    Left = 832
+    Top = 56
   end
 end
